@@ -292,7 +292,7 @@ form .btn{width:100%;justify-content:center;margin-top:20px}
 <section id="kontakt"><div class="wrap contact">
   <div><h2 data-i="kT">Hajde da <span class="hl">počnemo.</span></h2><p style="color:var(--muted)" data-i="kP">Pošaljite upit i za 24 sata dobijate besplatan predlog. Bez obaveze.</p>
     <div class="direct"><a id="mailLink" href="#"><span>Email</span><span id="mailText"></span></a><a id="viberLink" href="#"><span>Viber</span><span data-i="msg">Pošalji poruku</span></a><a id="waLink" href="#"><span>WhatsApp</span><span data-i="msg">Pošalji poruku</span></a></div></div>
-  <form id="form">
+  <form id="form" onsubmit="return false">
     <label for="f-name" data-i="l1">Ime i prezime</label><input id="f-name" required>
     <label for="f-biz" data-i="l2">Firma</label><input id="f-biz">
     <label for="f-contact" data-i="l5">Telefon ili email</label><input id="f-contact" required>
@@ -387,7 +387,7 @@ const isDown=bwDrag(stage,(dx,end)=>{ if(!end) off-=dx; });
   let W,H,stars=[],band=[],neb=[];
   const g=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
   function pt(u,o){const x0=-W*.15,y0=H*1.1,x1=W*1.15,y1=-H*.2,dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);return[x0+dx*u-dy/L*o,y0+dy*u+dx/L*o];}
-  function build(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  function build(){const d=Math.min(devicePixelRatio||1,2);W=Math.max(innerWidth,320);H=Math.max(innerHeight,480);c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);
     stars=Array.from({length:Math.round(W*H/2200)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,a:Math.random()*.7+.2,t:Math.random()*6.3,s:Math.random()*.015+.004}));
     band=Array.from({length:Math.round(W*H/300)},()=>({u:Math.random(),o:g()*H*.1,r:Math.random()*.9+.15,a:Math.random()*.5+.12}));
     neb=Array.from({length:28},(_,i)=>({u:i/27+Math.random()*.03,o:g()*H*.06,r:H*(.14+Math.random()*.18),c:['124,108,255','90,130,255','200,110,255','255,160,120','120,220,200'][Math.floor(Math.random()*5)],a:.08+Math.random()*.09}));}
@@ -403,7 +403,7 @@ const isDown=bwDrag(stage,(dx,end)=>{ if(!end) off-=dx; });
     ctx.globalCompositeOperation='source-over';
     if(!still) requestAnimationFrame(draw);
   }
-  build();addEventListener('resize',()=>{build();if(still)draw();});draw();
+  try{build();addEventListener('resize',()=>{try{build();if(still)draw();}catch(e){}});draw();}catch(e){}
 })();
 
 
