@@ -145,7 +145,7 @@ if(b){ const tel='+381'+b.tel.replace(/\D/g,'').replace(/^0/,'');
  $('cB').textContent='Pozovi '+b.tel; $('cB').href='tel:'+tel;
  const rows=$('info').children; rows[0].lastElementChild.textContent=b.addr; [...rows].forEach(r=>{ if(r.firstElementChild.textContent==='Telefon') r.lastElementChild.textContent=b.tel; });
  document.title=b.logo+' | Predlog sajta';
- document.querySelector('.demo-bar').innerHTML='Predlog sajta za <b>'+b.logo+'</b>, izradio <a href="../index.html">Bayside Web</a>. Cene, radno vreme i ocene su primer. Akcija do 31. januara: 24.900 din sa domenom i hostingom za prvu godinu. Želite ovakav sajt? Javite se na <a href="viber://chat?number=%2B381638219109">Viber 063 821 9109</a>.';
+ document.querySelector('.demo-bar').innerHTML='Predlog sajta za <b>'+b.logo+'</b>, izradio <a href="../index.html">Bayside Web</a>. Cene, radno vreme i ocene su primer. Ovakav sajt: 14.999 din, sa domenom .rs i hostingom prve godine. Želite ga? Javite se na <a href="viber://chat?number=%2B381638219109">Viber 063 821 9109</a>.';
  document.querySelector('footer').textContent='Predlog sajta · '+b.logo+' · Izrada: Bayside Web'; }
 if($('pick')) $('pick').onchange=e=>{history.replaceState(null,'','?t='+e.target.value); render(e.target.value); scrollTo(0,0);};
 </script>
