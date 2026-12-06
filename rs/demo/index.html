@@ -137,7 +137,13 @@ const B={
  joco:{t:'vulkanizer',logo:'AUTO SERVIS JOCO',kick:'Auto servis i vulkanizer · Beograd',addr:'Beograd',tel:'063 132 1059'},
  profilplus:{t:'vulkanizer',logo:'PROFIL PLUS',kick:'Auto i moto gume · Beograd',addr:'Beograd',tel:'064 116 9777',h1:'GUME ZA AUTO I MOTOR. MONTAŽA ODMAH.',sub:'Nove gume za automobile i motocikle, montaža, balansiranje i čuvanje. Pozovite sa dimenzijom i dobijate cenu odmah.'}
 };
-const q=new URLSearchParams(location.search); const bk=q.get('b'); const b=B[bk];
+const q=new URLSearchParams(location.search); const bk=q.get('b');
+/* Predlog iz linka: ?n=Naziv&t=salon|picerija|vulkanizer&a=Mesto&p=Telefon */
+const esc=x=>String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let b=B[bk];
+if(!b && q.get('n')){ const tt=['salon','picerija','vulkanizer'].includes(q.get('t'))?q.get('t'):'salon'; const n=q.get('n').slice(0,60), ar=(q.get('a')||'Srbija').slice(0,40), ph=(q.get('p')||'').replace(/[^0-9 +]/g,'').slice(0,20);
+  const kk={salon:'Salon',picerija:'Picerija i restoran',vulkanizer:'Vulkanizer i auto servis'}[tt];
+  b={t:tt,logo:n,kick:kk+' · '+ar,addr:ar,tel:ph||'063 821 9109'}; }
 const t0=b?b.t:(q.get('t')||'salon'); render(D[t0]?t0:'salon');
 if(b){ const tel='+381'+b.tel.replace(/\D/g,'').replace(/^0/,'');
  $('logo').textContent=b.logo; $('kick').textContent=b.kick; if(b.h1)$('h1').textContent=b.h1; if(b.sub)$('sub').textContent=b.sub;
@@ -145,7 +151,7 @@ if(b){ const tel='+381'+b.tel.replace(/\D/g,'').replace(/^0/,'');
  $('cB').textContent='Pozovi '+b.tel; $('cB').href='tel:'+tel;
  const rows=$('info').children; rows[0].lastElementChild.textContent=b.addr; [...rows].forEach(r=>{ if(r.firstElementChild.textContent==='Telefon') r.lastElementChild.textContent=b.tel; });
  document.title=b.logo+' | Predlog sajta';
- document.querySelector('.demo-bar').innerHTML='Predlog sajta za <b>'+b.logo+'</b>, izradio <a href="../index.html">Bayside Web</a>. Cene, radno vreme i ocene su primer. Ovakav sajt: 14.999 din, sa domenom .rs i hostingom prve godine. Želite ga? Javite se na <a href="viber://chat?number=%2B381638219109">Viber 063 821 9109</a>.';
+ document.querySelector('.demo-bar').innerHTML='Predlog sajta za <b>'+esc(b.logo)+'</b>, izradio <a href="../index.html">Bayside Web</a>. Cene, radno vreme i ocene su primer. Ovakav sajt: 14.999 din, sa domenom .rs i hostingom prve godine. Želite ga? Javite se na <a href="viber://chat?number=%2B381638219109">Viber 063 821 9109</a>.';
  document.querySelector('footer').textContent='Predlog sajta · '+b.logo+' · Izrada: Bayside Web'; }
 if($('pick')) $('pick').onchange=e=>{history.replaceState(null,'','?t='+e.target.value); render(e.target.value); scrollTo(0,0);};
 </script>
