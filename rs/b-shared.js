@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   </div>
   <p style="color:var(--muted);font-size:13px;margin-top:20px">Cene su bez PDV-a. Program za fiskalne kase (LOLA POS) ima posebne pakete na lolapos.com.</p>
 </div></section>
-<section id="kontakt" class="cta"><div class="wrap"><h2>Hajde da<br><span class="hl">počnemo.</span></h2><p style="color:var(--muted);margin:20px 0 30px">Predlog za jedan radni dan. Bez obaveze.</p><a class="btn btn-lime" href="mailto:intaxexpert@gmail.com">Pošalji upit</a></div></section>
+<section id="kontakt" class="cta"><div class="wrap"><h2>Hajde da<br><span class="hl">počnemo.</span></h2><p style="color:var(--muted);margin:20px 0 30px">Predlog za jedan radni dan. Bez obaveze.</p><a class="btn btn-lime" href="mailto:baysidewebco@gmail.com">Pošalji upit</a></div></section>
 <footer><div class="wrap">Bayside Web · Powered by <a href="https://intaxexpert.com" target="_blank" rel="noopener">Intax Expert</a> · PIB 112906757</div></footer>`;
 });
 
