@@ -125,7 +125,17 @@ const B={
  astra:{t:'salon',logo:'Astra Frizerski Salon',kick:'Frizerski salon · Zvezdara, Beograd',addr:'Ustanička 189 (TC Konjarnik), Zvezdara',tel:'064 497 6565',fact0:['Od 1998.','sa vama na Konjarniku']},
  tazmanija:{t:'picerija',logo:'PIZZA TAZMANIJA',kick:'Picerija · Mali Mokri Lug, Beograd',addr:'Mali Mokri Lug, Beograd',tel:'060 174 0006'},
  gale:{t:'vulkanizer',logo:'AUTO SERVIS GALE',kick:'Auto servis i vulkanizer · Kotež, Beograd',addr:'Kotež, Beograd',tel:'064 439 2447'},
- grizli:{t:'vulkanizer',logo:'GRIZLI MOBILNI VULKANIZER',kick:'Mobilni vulkanizer · Leštane, Beograd',addr:'Leštane, Beograd',tel:'063 441 023',h1:'PUKLA GUMA? DOLAZIMO KOD VAS.',sub:'Mobilni vulkanizer koji dolazi na vašu adresu ili na put. Zamena, krpljenje i balansiranje guma na licu mesta.'}
+ grizli:{t:'vulkanizer',logo:'GRIZLI MOBILNI VULKANIZER',kick:'Mobilni vulkanizer · Leštane, Beograd',addr:'Leštane, Beograd',tel:'063 441 023',h1:'PUKLA GUMA? DOLAZIMO KOD VAS.',sub:'Mobilni vulkanizer koji dolazi na vašu adresu ili na put. Zamena, krpljenje i balansiranje guma na licu mesta.'},
+ beautys:{t:'salon',logo:'Beauty S',kick:'Frizersko-kozmetički salon · Beograd',addr:'Beograd',tel:'064 390 6034'},
+ frizzolino:{t:'salon',logo:'Frizzolino',kick:'Frizerski salon za decu · Beograd',addr:'Beograd',tel:'060 607 7723',h1:'Šišanje bez suza.',sub:'Frizerski salon samo za decu: stolice u obliku autića, crtani filmovi i strpljivi frizeri. Termin zakažite za 30 sekundi.',fact0:['Samo deca','salon napravljen za mališane']},
+ cecaamon:{t:'salon',logo:'Barber Shop Ceca Amon',kick:'Barber shop · Vračar, Beograd',addr:'Hadži Melentijeva 8, Vračar',tel:'064 473 8210',h1:'Šišanje i brada kod majstora.',sub:'Klasično i moderno muško šišanje, oblikovanje brade i brijanje britvom na Vračaru. Termin bez čekanja.'},
+ drugakuca:{t:'salon',logo:'Frizerski Salon Druga Kuća',kick:'Frizerski salon · Zemun, Beograd',addr:'Vere Dimitrijević 21, Zemun',tel:'064 302 5281',h1:'Osećajte se kao kod kuće.',sub:'Frizerski salon u Zemunu gde vas pamtimo po imenu. Šišanje, farbanje i nega kose, uz kafu i dobar razgovor.'},
+ adut:{t:'salon',logo:'Adut Kozmetički Salon',kick:'Kozmetički salon · Beograd',addr:'Beograd',tel:'064 261 2063',h1:'Nega lica i tela koja se vidi.',sub:'Tretmani lica, depilacija, manikir i pedikir u mirnom ambijentu. Termin zakažite za 30 sekundi.'},
+ tinalux:{t:'salon',logo:'Salon Lepote Tina Lux',kick:'Salon lepote · Beograd',addr:'Beograd',tel:'060 600 7701'},
+ piazzaplatani:{t:'picerija',logo:'PIAZZA PLATANI',kick:'Picerija i bistro · Zemun, Beograd',addr:'Zemun, Beograd',tel:'069 665 389',h1:'PICA U SRCU ZEMUNA.',sub:'Pica, paste i bistro jela ispod platana. Poručite pozivom ili porukom, ili rezervišite sto za veče.'},
+ pizzabob:{t:'picerija',logo:'PIZZA BOB',kick:'Picerija · Voždovac, Beograd',addr:'Voždovac, Beograd',tel:'066 217 373'},
+ joco:{t:'vulkanizer',logo:'AUTO SERVIS JOCO',kick:'Auto servis i vulkanizer · Beograd',addr:'Beograd',tel:'063 132 1059'},
+ profilplus:{t:'vulkanizer',logo:'PROFIL PLUS',kick:'Auto i moto gume · Beograd',addr:'Beograd',tel:'064 116 9777',h1:'GUME ZA AUTO I MOTOR. MONTAŽA ODMAH.',sub:'Nove gume za automobile i motocikle, montaža, balansiranje i čuvanje. Pozovite sa dimenzijom i dobijate cenu odmah.'}
 };
 const q=new URLSearchParams(location.search); const bk=q.get('b'); const b=B[bk];
 const t0=b?b.t:(q.get('t')||'salon'); render(D[t0]?t0:'salon');
