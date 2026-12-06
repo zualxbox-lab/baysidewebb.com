@@ -423,12 +423,15 @@ const isDown=bwDrag(stage,(dx,end)=>{ if(!end) off-=dx; });
 document.querySelectorAll('[data-pkg]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('f-pkg').value=b.dataset.pkg;}));
 document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(), btn=e.target.querySelector('button'), m=document.getElementById('fmsg');
-  const T=lang==='en'?{ok:'Thank you. Your inquiry has been sent and we will reply within 24 hours.',err:'Sending failed. Please message us on Viber or WhatsApp.',w:'Sending...'}:{ok:'Hvala. Upit je poslat i javljamo vam se u roku od 24 sata.',err:'Slanje nije uspelo. Pišite nam na Viber ili WhatsApp.',w:'Slanje...'};
+  const T=lang==='en'?{ok:'Thank you. Your inquiry has been sent and we will reply within 24 hours.',err:'Email sending is unavailable right now. Send the same inquiry on WhatsApp with one tap:',wa:'Send on WhatsApp',w:'Sending...'}:{ok:'Hvala. Upit je poslat i javljamo vam se u roku od 24 sata.',err:'Slanje emailom trenutno nije dostupno. Pošaljite isti upit preko WhatsApp-a jednim klikom:',wa:'Pošalji preko WhatsApp-a',w:'Slanje...'};
   const label=btn.textContent; btn.disabled=true; btn.textContent=T.w; m.hidden=true;
-  try{ const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.email,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  const txt=`Upit sa sajta Bayside Web\nIme: ${v('f-name')}\nFirma: ${v('f-biz')}\nKontakt: ${v('f-contact')}\nPaket: ${v('f-pkg')}\n${v('f-msg')}`;
+  const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),8000);
+  try{ const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.email,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({_subject:'Novi upit sa sajta: '+v('f-pkg'),_template:'table',_captcha:'false',Ime:v('f-name'),Firma:v('f-biz'),Kontakt:v('f-contact'),Paket:v('f-pkg'),Poruka:v('f-msg')})});
     const d=await r.json(); if(!r.ok||String(d.success)!=='true') throw 0; m.textContent=T.ok; m.className='fmsg ok'; e.target.reset(); }
-  catch(x){ m.textContent=T.err; m.className='fmsg bad'; }
+  catch(x){ m.textContent=T.err+' '; const l=document.createElement('a'); l.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(txt); l.target='_blank'; l.rel='noopener'; l.className='btn btn-lime'; l.style.cssText='margin-top:10px;display:flex;justify-content:center'; l.textContent=T.wa; m.appendChild(l); m.className='fmsg bad'; }
+  clearTimeout(tm);
   m.hidden=false; btn.disabled=false; btn.textContent=label; });
 
 let saved='sr'; try{saved=localStorage.getItem('bw-lang')||'sr';}catch(e){}
