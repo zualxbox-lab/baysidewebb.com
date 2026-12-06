@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo sajt | Bayside Web</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Archivo:wght@400;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Archivo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--hf);line-height:1.05;letter-spacing:var(--ls,0)}
+h2{font-size:clamp(32px,5vw,52px);margin-bottom:10px}
+section{padding:84px 0}
+.demo-bar{background:#0b0b1e;color:#fff;font-size:13px;padding:9px 0;text-align:center}
+.demo-bar a{color:#d4ff3a;font-weight:700}
+.demo-bar select{margin-left:8px;background:#15153a;color:#fff;border:1px solid #333;border-radius:6px;padding:3px 6px;font:inherit}
+nav{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-family:var(--hf);font-size:26px;text-decoration:none;letter-spacing:var(--ls,0)}
+.nl{display:flex;gap:24px;font-size:15px}.nl a{text-decoration:none;opacity:.8}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:var(--r);font-weight:800;text-decoration:none;font-size:15px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn-a{background:var(--acc);color:var(--onacc)}.btn-b{border:2px solid currentColor}
+.hero{position:relative;overflow:hidden;padding:90px 0 100px;background:var(--hero);color:var(--heroink)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero small{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--acc);margin-bottom:14px}
+.hero h1{font-size:clamp(44px,7vw,88px)}
+.hero p{font-size:19px;opacity:.85;margin:18px 0 28px;max-width:480px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.art{position:relative;height:380px}
+.art i{position:absolute;border-radius:var(--ar);background:var(--a1);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.art i:nth-child(1){inset:0 18% 14% 0;background:var(--a1)}
+.art i:nth-child(2){inset:52% 0 0 56%;background:var(--a2)}
+.art b{position:absolute;left:6%;bottom:30%;z-index:2;text-shadow:0 2px 16px rgba(0,0,0,.75);font-family:var(--hf);font-size:clamp(30px,4vw,48px);color:#fff;line-height:1;max-width:56%;letter-spacing:var(--ls,0)}
+.art span{position:absolute;left:6%;bottom:16%;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.8);color:#fff;font-weight:800;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-46px;position:relative;z-index:3}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 20px 40px -30px rgba(0,0,0,.4)}
+.fact b{font-family:var(--hf);font-size:30px;display:block;color:var(--acc);letter-spacing:var(--ls,0)}
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:30px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.row b{font-weight:600}.row span{color:var(--acc);font-weight:800;white-space:nowrap}
+.row small{display:block;opacity:.65;font-size:14px;font-weight:400}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.w{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.w h3{font-size:24px;margin-bottom:8px}.w p{opacity:.75;font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.gal i{aspect-ratio:1;border-radius:var(--r);display:block}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.rv p{font-style:italic}.rv b{display:block;margin-top:12px;font-size:14px}
+.stars{color:var(--acc);letter-spacing:3px;margin-bottom:8px}
+.cta{background:var(--hero);color:var(--heroink)}
+.cta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.info{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:26px}
+.info div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.info div:last-child{border:0}
+footer{padding:26px 0;font-size:13px;opacity:.7;text-align:center}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;background:#7360f2;color:#fff;font-weight:800;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 12px 30px -10px rgba(115,96,242,.8);font-size:14px}
+@media(max-width:860px){.nl{display:none}.hero .wrap,.cta .wrap,.list,.why,.rev{grid-template-columns:1fr}.facts{grid-template-columns:1fr;margin-top:20px}.gal{grid-template-columns:repeat(2,1fr)}.art{height:280px}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Ovo je <b>demo</b> koji je napravio <a href="../index.html">Bayside Web</a>. Podaci su primer.
+  <select id="pick" aria-label="Vrsta demo sajta"><option value="salon">Salon</option><option value="picerija">Picerija</option><option value="vulkanizer">Vulkanizer</option></select></div>
+<nav><div class="wrap"><a class="logo" href="#" id="logo"></a><div class="nl"><a href="#cene" id="n1"></a><a href="#zasto">Zašto mi</a><a href="#galerija">Galerija</a><a href="#kontakt">Kontakt</a></div><a class="btn btn-a" href="#kontakt" id="navcta"></a></div></nav>
+<header class="hero"><div class="wrap">
+  <div><small id="kick"></small><h1 id="h1"></h1><p id="sub"></p><div class="ctas"><a class="btn btn-a" href="#kontakt" id="cta1"></a><a class="btn btn-b" href="#cene" id="cta2"></a></div></div>
+  <div class="art"><i></i><i></i><b id="artT"></b><span id="artS"></span></div>
+</div></header>
+<div class="wrap"><div class="facts" id="facts"></div></div>
+<section id="cene"><div class="wrap"><h2 id="pT"></h2><p style="opacity:.7" id="pP"></p><div class="list" id="list"></div></div></section>
+<section id="zasto" style="background:var(--alt)"><div class="wrap"><h2 id="wT"></h2><div class="why" id="why"></div></div></section>
+<section id="galerija"><div class="wrap"><h2 id="gT"></h2><p style="opacity:.7">Ovde idu vaše fotografije.</p><div class="gal" id="gal"></div></div></section>
+<section style="background:var(--alt)"><div class="wrap"><h2>Šta kažu mušterije</h2><p style="opacity:.7">Primer prikaza ocena. Ovde idu prave ocene vaših mušterija sa Google-a.</p><div class="rev" id="rev"></div></div></section>
+<section class="cta" id="kontakt"><div class="wrap">
+  <div><h2 id="cT"></h2><p style="opacity:.85;margin:10px 0 24px" id="cP"></p><div class="ctas"><a class="btn btn-a" href="tel:+381600000000" id="cB"></a><a class="btn btn-b" href="#">Viber</a></div></div>
+  <div class="info" id="info"></div>
+</div></section>
+<footer>Demo sajt · Izrada: Bayside Web · Powered by Intax Expert</footer>
+<a class="fab" href="#kontakt" id="fab"></a>
+<script>
+const D={
+salon:{vars:{'--bg':'#fbf6f2','--ink':'#2a1f1d','--acc':'#b5654a','--onacc':'#fff','--card':'#fff','--line':'#eadfd7','--alt':'#f3e9e2','--nav':'rgba(251,246,242,.9)','--hero':'linear-gradient(135deg,#3a2622,#6b3f33)','--heroink':'#fff','--hf':'"Playfair Display",serif','--r':'18px','--ar':'200px 200px 18px 18px','--a1':'linear-gradient(160deg,#d9a08a,#8f4c38)','--a2':'linear-gradient(160deg,#f1d3c5,#c98469)'},
+ logo:'Salon Mila',n1:'Usluge i cene',navcta:'Zakaži termin',kick:'Frizersko-kozmetički salon · Beograd',h1:'Izađite sa osmehom.',sub:'Šišanje, farbanje, feniranje i nega kose u mirnom ambijentu. Termin zakažite za 30 sekundi, bez čekanja na telefonu.',cta1:'Zakaži termin',cta2:'Pogledaj cene',artT:'Novi izgled za novu sezonu',artS:'Pon–Sub 09–20h',
+ facts:[['15 god.','iskustva u radu sa kosom'],['4,9','prosečna ocena mušterija'],['09–20h','radno vreme, ponedeljak do subote']],
+ pT:'Usluge i cene',pP:'Cene su primer. Na vašem sajtu stoje vaše usluge i vaše cene.',
+ list:[['Žensko šišanje','Pranje i feniranje uključeni','1.800 din'],['Muško šišanje','Mašinica ili makaze','900 din'],['Farbanje cele dužine','Sa negom posle farbanja','od 3.500 din'],['Pramenovi / balayage','Konsultacija besplatna','od 5.500 din'],['Feniranje','Kratka, srednja ili duga kosa','od 800 din'],['Svečana frizura','Za venčanja i proslave','od 3.000 din'],['Keratin tretman','Glatka kosa do 4 meseca','od 7.000 din'],['Manikir i gel lak','Trajanje do 3 nedelje','1.600 din']],
+ wT:'Zašto mušterije ostaju kod nas',why:[['Termin bez čekanja','Zakažete preko sajta ili Vibera i dolazite tačno kad vam odgovara.'],['Proverena farba','Radimo sa profesionalnim preparatima koji čuvaju kosu.'],['Iskren savet','Pre svake veće promene razgovaramo šta vam zaista stoji.']],
+ gT:'Naši radovi',gal:['#d9a08a','#8f4c38','#f1d3c5','#c98469','#6b3f33','#e8c1b0','#a85f48','#f6e3d9'],
+ rev:[['Konačno frizer koji sluša šta želim. Kosa mi nikad nije bila zdravija.','Primer ocene'],['Zakazala sam preko sajta za dva minuta. Preporuka za svaku.','Primer ocene'],['Ljubazno osoblje i odlična cena za kvalitet.','Primer ocene']],
+ cT:'Zakažite svoj termin',cP:'Pozovite ili pošaljite poruku. Odgovaramo u toku radnog vremena.',cB:'Pozovi 060 000 0000',info:[['Adresa','Primer ulica 12, Beograd'],['Radno vreme','Pon–Sub 09–20h'],['Telefon','060 000 0000'],['Parking','Ispred salona']],fab:'Zakaži na Viberu'},
+picerija:{vars:{'--bg':'#fffaf2','--ink':'#1e1a16','--acc':'#d62b1f','--onacc':'#fff','--card':'#fff','--line':'#eee2cf','--alt':'#fdf0db','--nav':'rgba(255,250,242,.92)','--hero':'linear-gradient(135deg,#1e1a16,#3b2a1c)','--heroink':'#fff','--hf':'"Bebas Neue",sans-serif','--ls':'.02em','--r':'14px','--ar':'50%','--a1':'radial-gradient(circle at 40% 40%,#ffd27a,#e8892b 60%,#b3541a)','--a2':'radial-gradient(circle at 40% 40%,#ff7a59,#d62b1f 70%)'},
+ logo:'PICERIJA VEZUV',n1:'Meni',navcta:'Poruči odmah',kick:'Pica iz peći na drva · Dostava',h1:'TOPLA PICA NA VRATIMA ZA 30 MINUTA.',sub:'Testo koje odmara 48 sati, domaći sos i peć na drva. Poručite pozivom ili porukom, plaćate pri preuzimanju.',cta1:'Poruči odmah',cta2:'Pogledaj meni',artT:'KAPRIĆOZA 32 CM',artS:'od 890 din',
+ facts:[['30 min','prosečno vreme dostave'],['48 h','odmara naše testo'],['10–24h','radimo svakog dana']],
+ pT:'MENI',pP:'Cene su primer. Na vašem sajtu stoji vaš meni, sa slikama.',
+ list:[['Margarita','Pelat, mocarela, bosiljak','750 din'],['Kaprićoza','Šunka, pečurke, kačkavalj','890 din'],['Vezuv ljuta','Kulen, feferoni, masline','990 din'],['Kvatro formađi','Četiri vrste sira','1.050 din'],['Pršuta rukola','Pršuta, rukola, parmezan','1.190 din'],['Kalcone','Punjena, sa pavlakom','950 din'],['Porodična 50 cm','Po izboru, za 4 osobe','1.890 din'],['Palačinke Nutela','Sa plazmom ili bananom','390 din']],
+ wT:'ZAŠTO NAS ZOVU PONOVO',why:[['Peć na drva','Pica se peče 90 sekundi na 400 stepeni, zato je kora hrskava.'],['Dostava koja stiže topla','Termo torbe i sopstveni dostavljači, bez posrednika.'],['Akcija svakog utorka','Druga pica u pola cene za porudžbine preko sajta.']],
+ gT:'IZ NAŠE PEĆI',gal:['#e8892b','#d62b1f','#ffd27a','#b3541a','#3b2a1c','#ff7a59','#f2b35c','#8c2f12'],
+ rev:[['Najbolja kora u kraju. Stigla vruća za 25 minuta.','Primer ocene'],['Poručujemo svake nedelje, deca obožavaju porodičnu.','Primer ocene'],['Meni na sajtu je pregledan, poručila sam za minut.','Primer ocene']],
+ cT:'GLADNI STE? ZOVITE.',cP:'Dostava je besplatna za porudžbine preko 1.500 dinara.',cB:'Pozovi 060 000 0000',info:[['Adresa','Primer ulica 5, Novi Sad'],['Radno vreme','Svaki dan 10–24h'],['Dostava','Do 5 km'],['Plaćanje','Gotovina ili kartica']],fab:'Poruči na Viberu'},
+vulkanizer:{vars:{'--bg':'#111418','--ink':'#eef1f4','--acc':'#ffb400','--onacc':'#111','--card':'#1a1f25','--line':'#2a3038','--alt':'#161a1f','--nav':'rgba(17,20,24,.92)','--hero':'linear-gradient(135deg,#0b0d10,#1f262e)','--heroink':'#fff','--hf':'"Bebas Neue",sans-serif','--ls':'.03em','--r':'10px','--ar':'50%','--a1':'radial-gradient(circle,#111 0 28%,#3a424c 29% 34%,#111 35% 62%,#2a3038 63% 100%)','--a2':'repeating-linear-gradient(45deg,#ffb400 0 14px,#111 14px 28px)'},
+ logo:'VULKANIZER BRZI',n1:'Usluge i cene',navcta:'Zakaži termin',kick:'Vulkanizer i auto servis · Niš',h1:'ZAMENA GUMA ZA 20 MINUTA. BEZ ČEKANJA U REDU.',sub:'Zakažite termin i dođite tačno na vreme. Montaža, balansiranje, krpljenje i čuvanje guma. Mobilni vulkanizer dolazi na vašu adresu.',cta1:'Zakaži termin',cta2:'Pogledaj cene',artT:'ZIMSKE GUME OBAVEZNE OD 1. NOVEMBRA',artS:'Otvoreno 08–20h',
+ facts:[['20 min','zamena četiri gume'],['24/7','mobilni vulkanizer na poziv'],['500+','kompleta na čuvanju']],
+ pT:'USLUGE I CENE',pP:'Cene su primer. Na vašem sajtu stoje vaše usluge i cenovnik.',
+ list:[['Zamena 4 gume','Skidanje, montaža, balansiranje','2.400 din'],['Krpljenje gume','Čep ili flekica','600 din'],['Balansiranje','Po točku','300 din'],['Čuvanje guma','Sezona, komplet od 4','2.000 din'],['Mobilni vulkanizer','Dolazak na adresu u gradu','od 2.500 din'],['Zamena ulja i filtera','Ulje po izboru','od 1.500 din'],['Punjenje klime','Sa proverom sistema','3.500 din'],['Nove i polovne gume','Sve dimenzije','na upit']],
+ wT:'ZAŠTO VOZAČI BIRAJU NAS',why:[['Termin, ne red','Zakažete online i ulazite odmah. Nema čekanja na parkingu.'],['Dolazimo kod vas','Pukla guma na putu? Mobilna ekipa stiže u gradu za 30 minuta.'],['Čuvamo vaše gume','Suvo skladište, obeležen komplet i podsetnik pred sezonu.']],
+ gT:'NAŠ SERVIS',gal:['#ffb400','#2a3038','#3a424c','#1f262e','#c98a00','#4b5560','#ffcf5a','#0b0d10'],
+ rev:[['Zakazao u 10, izašao u 10:25. Tako se radi.','Primer ocene'],['Pukla guma u pola noći, došli za pola sata.','Primer ocene'],['Korektne cene i podsetnik za zamenu svake sezone.','Primer ocene']],
+ cT:'ZAKAŽITE ZAMENU GUMA',cP:'Pozovite ili pošaljite poruku sa dimenzijom guma i dobijate termin.',cB:'Pozovi 060 000 0000',info:[['Adresa','Primer bulevar 40, Niš'],['Radno vreme','Pon–Sub 08–20h'],['Mobilni servis','24 sata'],['Plaćanje','Gotovina, kartica, faktura']],fab:'Zakaži na Viberu'}
+};
+const $=id=>document.getElementById(id);
+function render(t){const d=D[t]||D.salon; for(const k in d.vars) document.documentElement.style.setProperty(k,d.vars[k]); if(!d.vars['--ls']) document.documentElement.style.setProperty('--ls','0');
+ ['logo','n1','navcta','kick','h1','sub','cta1','cta2','artT','artS','pT','pP','wT','gT','cT','cP','cB','fab'].forEach(k=>$(k).textContent=d[k]);
+ $('facts').innerHTML=d.facts.map(f=>`<div class="fact"><b>${f[0]}</b>${f[1]}</div>`).join('');
+ $('list').innerHTML=d.list.map(r=>`<div class="row"><b>${r[0]}<small>${r[1]}</small></b><span>${r[2]}</span></div>`).join('');
+ $('why').innerHTML=d.why.map(w=>`<div class="w"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
+ $('gal').innerHTML=d.gal.map((c,i)=>`<i style="background:linear-gradient(${135+i*20}deg,${c},${d.gal[(i+3)%8]})"></i>`).join('');
+ $('rev').innerHTML=d.rev.map(r=>`<div class="rv"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>„${r[0]}“</p><b>${r[1]}</b></div>`).join('');
+ $('info').innerHTML=d.info.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+ document.title=d.logo+' | Demo sajt'; $('pick').value=t;}
+/* Lični predlozi: ?b=kljuc. Naziv, adresa i telefon su iz javnog kataloga; cene i tekstovi su primer. */
+const B={
+ amanovic:{t:'salon',logo:'Amanović Hair Salon',kick:'Frizerski salon · Stari grad, Beograd',addr:'Laze Pačua 3, Stari grad',tel:'060 401 2620',h1:'Kosa negovana organskim preparatima.',sub:'Šišanje, farbanje i nega kose sertifikovanim organskim preparatima. Termin zakažite za 30 sekundi, bez čekanja na telefonu.',fact0:['Organski','sertifikovani preparati i boje']},
+ astra:{t:'salon',logo:'Astra Frizerski Salon',kick:'Frizerski salon · Zvezdara, Beograd',addr:'Ustanička 189 (TC Konjarnik), Zvezdara',tel:'064 497 6565',fact0:['Od 1998.','sa vama na Konjarniku']},
+ tazmanija:{t:'picerija',logo:'PIZZA TAZMANIJA',kick:'Picerija · Mali Mokri Lug, Beograd',addr:'Mali Mokri Lug, Beograd',tel:'060 174 0006'},
+ gale:{t:'vulkanizer',logo:'AUTO SERVIS GALE',kick:'Auto servis i vulkanizer · Kotež, Beograd',addr:'Kotež, Beograd',tel:'064 439 2447'},
+ grizli:{t:'vulkanizer',logo:'GRIZLI MOBILNI VULKANIZER',kick:'Mobilni vulkanizer · Leštane, Beograd',addr:'Leštane, Beograd',tel:'063 441 023',h1:'PUKLA GUMA? DOLAZIMO KOD VAS.',sub:'Mobilni vulkanizer koji dolazi na vašu adresu ili na put. Zamena, krpljenje i balansiranje guma na licu mesta.'}
+};
+const q=new URLSearchParams(location.search); const bk=q.get('b'); const b=B[bk];
+const t0=b?b.t:(q.get('t')||'salon'); render(D[t0]?t0:'salon');
+if(b){ const tel='+381'+b.tel.replace(/\D/g,'').replace(/^0/,'');
+ $('logo').textContent=b.logo; $('kick').textContent=b.kick; if(b.h1)$('h1').textContent=b.h1; if(b.sub)$('sub').textContent=b.sub;
+ if(b.fact0) $('facts').firstElementChild.innerHTML='<b>'+b.fact0[0]+'</b>'+b.fact0[1];
+ $('cB').textContent='Pozovi '+b.tel; $('cB').href='tel:'+tel;
+ const rows=$('info').children; rows[0].lastElementChild.textContent=b.addr; [...rows].forEach(r=>{ if(r.firstElementChild.textContent==='Telefon') r.lastElementChild.textContent=b.tel; });
+ document.title=b.logo+' | Predlog sajta';
+ document.querySelector('.demo-bar').innerHTML='Predlog sajta za <b>'+b.logo+'</b>, izradio <a href="../index.html">Bayside Web</a>. Cene, radno vreme i ocene su primer i menjaju se po vašoj želji.';
+ document.querySelector('footer').textContent='Predlog sajta · '+b.logo+' · Izrada: Bayside Web'; }
+if($('pick')) $('pick').onchange=e=>{history.replaceState(null,'','?t='+e.target.value); render(e.target.value); scrollTo(0,0);};
+</script>
+</body></html>

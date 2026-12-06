@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayside Web | Sajtovi i objave za firme iz Srbije</title>
+<meta name="description" content="Izrada sajtova, online prodavnica i objava za Facebook, Instagram i TikTok. Fiksne cene, odgovor za 24 sata.">
+<meta property="og:title" content="Bayside Web | Nemate drugu šansu za prvi utisak.">
+<meta property="og:image" content="img/karambolgroup.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="b-base.css">
+<style>
+nav{position:fixed;background:rgba(5,4,15,.55);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-right:10px}
+.lang button{background:transparent;border:0;color:var(--muted);font:700 13px "Space Grotesk";padding:9px 12px;cursor:pointer}
+.lang button.on{background:var(--lime);color:var(--bg)}
+.navr{display:flex;align-items:center}
+/* hero */
+.hall{position:relative;min-height:100vh;overflow:hidden;padding-top:130px;background:transparent}
+#sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+body{background:#05040f}
+header,section,.ticker,footer{position:relative;z-index:1}
+section{background:linear-gradient(180deg,rgba(5,4,15,.35),rgba(5,4,15,.55))}
+.ticker{background:rgba(5,4,15,.7)}
+.hall .pool{background:linear-gradient(to bottom,transparent,rgba(5,4,15,.45))}
+.head{position:relative;z-index:5;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);border:1px solid rgba(212,255,58,.35);border-radius:999px;padding:8px 14px;margin-bottom:22px;background:rgba(212,255,58,.06)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.head h1{font-size:clamp(42px,6.3vw,92px);text-transform:uppercase}
+.head h1 .l{display:block}.head h1 .l b{color:var(--lime);font-weight:700}
+.side p{color:#c2c2e4;font-size:18px;margin-bottom:24px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted)}
+.trust span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:middle}
+.stage{position:relative;z-index:2;height:470px;margin-top:46px;perspective:900px;cursor:grab;touch-action:pan-y;user-select:none}
+.stage:active{cursor:grabbing}
+.belt{position:absolute;left:50%;top:30px;transform-style:preserve-3d}
+.belt .panel{width:210px;height:300px;left:-105px;top:0}
+/* usluge */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;position:relative;overflow:hidden}
+.sv:after{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(212,255,58,.18),transparent 70%)}
+.sv .n{color:var(--lime);font-weight:700;letter-spacing:.14em;font-size:12px}
+.sv h3{font-size:30px;text-transform:uppercase;margin:12px 0 10px}.sv p{color:var(--muted)}
+.sv ul{list-style:none;margin-top:16px;font-size:15px}.sv li{padding:8px 0;border-top:1px solid var(--line)}
+.svc2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.sv2{background:rgba(21,21,58,.75);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.sv2:hover{transform:translateY(-5px);border-color:rgba(212,255,58,.35)}
+.sv2-vis{height:200px;background:#11112e center top/cover no-repeat;border-bottom:1px solid var(--line)}
+.post-vis{display:grid;place-items:center;background:radial-gradient(circle at 70% 20%,rgba(229,57,53,.45),transparent 60%),#160d18}
+.mini-post{width:62%;border-radius:12px;background:#0e0e26;border:1px solid rgba(255,255,255,.12);padding:12px;font-size:11px;color:var(--muted)}
+.mini-post b{display:block;margin-top:30px;color:#fff;font-size:17px;line-height:1.05;text-transform:uppercase}
+.txt-vis{display:flex;align-items:center;padding:20px;background:linear-gradient(135deg,#12122f,#0b0b1e)}
+.ba-mini{font-size:14px;line-height:1.35}.ba-mini small{display:block;color:var(--lime);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:6px 0 2px}
+.ba-mini s{color:#6f6f99}.ba-mini span{color:#fff}
+.sv2-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.sv2-body h3{font-size:26px;text-transform:uppercase;margin-bottom:10px}
+.sv2-body p{color:#c2c2e4;font-size:16px;flex:1}
+.sv2-meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:18px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+.sv2-meta b{color:var(--lime);font-size:18px}.sv2-meta span{color:var(--muted);font-size:14px}
+.sv2-link{color:#fff;font-weight:700;font-size:14px;text-decoration:none}.sv2-link:hover{color:var(--lime)}
+@media(max-width:900px){.svc2{grid-template-columns:1fr}}
+.fl{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fnote{font-size:12.5px;color:var(--muted);margin-top:12px}.fnote a{color:var(--lime)}
+.ck{position:fixed;left:18px;right:18px;bottom:18px;z-index:80;max-width:560px;background:rgba(21,21,58,.97);border:1px solid rgba(212,255,58,.35);border-radius:18px;padding:20px;box-shadow:0 20px 60px -20px rgba(0,0,0,.8);backdrop-filter:blur(10px)}
+.ck p{color:#d0d0ec;font-size:14.5px;margin-bottom:14px}.ck a{color:var(--lime)}
+.ck-b{display:flex;gap:10px;flex-wrap:wrap}.ck-b .btn{padding:12px 18px;font-size:13px}
+.roa-vis{height:180px;padding:14px 0;display:grid;place-items:center;background:radial-gradient(circle at 75% 15%,rgba(212,255,58,.35),transparent 55%),radial-gradient(circle at 10% 90%,rgba(139,123,255,.35),transparent 55%),#0d0d10}
+.roa-post{width:74%;max-width:260px;background:#111;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(212,255,58,.45);transform:rotate(-2.5deg)}
+.roa-top{display:flex;align-items:center;gap:7px;padding:7px 10px;font-size:11px}
+.roa-logo{width:16px;height:16px;border-radius:4px;background:#d4ff3a}
+.roa-top em{margin-left:auto;font-style:normal;color:#8a8aa8;font-size:9.5px}
+.roa-art{position:relative;background:#d4ff3a;color:#0b0b0b;padding:10px 12px 12px;display:flex;justify-content:space-between;align-items:flex-end;min-height:104px}
+.roa-txt small{display:block;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.roa-txt strong{display:block;font-size:17px;line-height:1.12;text-transform:uppercase;letter-spacing:-.03em;margin-top:4px}
+.roa-txt strong span{background:#0b0b0b;color:#d4ff3a;padding:0 3px}
+.roa-qr{width:52px;height:52px;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);gap:1px;background:#d4ff3a;padding:3px;border:2px solid #0b0b0b;border-radius:4px}
+.roa-qr i{background:#0b0b0b;border-radius:1px}
+.roa-price{position:absolute;top:-10px;right:10px;background:#0b0b0b;color:#d4ff3a;font-weight:700;font-size:11px;padding:4px 8px;border-radius:999px;transform:rotate(6deg)}
+.roa-chips{display:flex;gap:5px;flex-wrap:wrap;padding:8px 10px}
+.roa-chips span{font-size:9.5px;color:#cfcfe6;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 7px}
+/* radovi */
+.works{display:grid;gap:28px;margin-top:46px}
+.case{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,rgba(21,21,58,.9),rgba(11,11,30,.9));border:1px solid var(--line);border-radius:28px;padding:30px;position:relative;overflow:hidden}
+.case:nth-child(even){grid-template-columns:1fr 1.3fr}.case:nth-child(even) .frame{order:2}
+.case:before{content:"";position:absolute;inset:auto -20% -60% auto;width:60%;height:120%;background:radial-gradient(circle,var(--glow,rgba(139,123,255,.25)),transparent 65%);pointer-events:none}
+.frame{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0d0d22;box-shadow:0 30px 70px -30px var(--glow,rgba(139,123,255,.6));transition:transform .5s}
+.case:hover .frame{transform:translateY(-6px) rotate(-.4deg)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#17173c;font-size:12px;color:var(--muted)}
+.bar i{width:9px;height:9px;border-radius:50%;background:#3a3a6a}.bar i:first-child{background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:10px;background:#0d0d22;padding:3px 10px;border-radius:6px;flex:1;max-width:260px}
+.frame .img{aspect-ratio:16/10;background:center top/cover no-repeat}
+.case .tag{color:var(--lime);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.case h3{font-size:clamp(32px,3.4vw,46px);text-transform:uppercase;margin:10px 0 12px}
+.case p{color:#c2c2e4}
+.did{list-style:none;margin:18px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.did li{font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.live{color:var(--lime);font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+/* proces i garancije */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.st{border-top:2px solid var(--lime);padding-top:18px}.st b{font-size:44px;color:var(--lime)}.st h3{font-size:22px;text-transform:uppercase;margin:8px 0}.st p{color:var(--muted);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.pr{background:var(--lime);color:var(--bg);border-radius:20px;padding:26px}.pr b{font-size:22px;text-transform:uppercase;display:block;margin-bottom:6px}
+/* faq i kontakt */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-size:19px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--lime)}details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:760px}
+.contact{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;text-align:left}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:#c9c9ea;text-transform:uppercase;letter-spacing:.06em}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:15px "Space Grotesk";background:#0b0b1e;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(212,255,58,.5)}
+form .btn{width:100%;justify-content:center;margin-top:20px}
+.direct{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.direct a{display:flex;justify-content:space-between;padding:16px 20px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--card)}
+.direct a:hover{border-color:var(--lime)}
+.float{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--lime);color:var(--bg);font-weight:700;text-decoration:none;padding:14px 18px;border-radius:14px;box-shadow:0 10px 30px -8px rgba(212,255,58,.6);text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+@media(max-width:900px){
+  .head,.svc,.case,.case:nth-child(even),.steps,.promise,.contact{grid-template-columns:1fr}
+  .case:nth-child(even) .frame{order:0}.did{grid-template-columns:1fr}
+  .belt .panel{width:150px;height:214px;left:-75px}.stage{height:360px}
+  .lang{margin-right:0}.navr .btn{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<nav><div class="wrap"><a class="logo" href="#">Bayside<b>/</b>Web</a>
+  <div class="nl"><a href="#usluge" data-i="nav1">Usluge</a><a href="#radovi" data-i="nav2">Radovi</a><a href="#cene" data-i="nav3">Cene</a><a href="#kontakt" data-i="nav4">Kontakt</a></div>
+  <div class="navr"><div class="lang"><button data-l="sr" class="on">SR</button><button data-l="en">EN</button></div><a class="btn btn-lime" href="#kontakt" data-i="navcta">Besplatan predlog</a></div>
+</div></nav>
+
+<header class="hall">
+  <div class="head wrap">
+    <div>
+      <h1><span class="l" data-i="h1a">Nemate drugu</span><span class="l" data-i="h1b">šansu za</span><span class="l" data-i="h1c"><b>prvi utisak.</b></span></h1>
+    </div>
+    <div class="side">
+      <p data-i="sub">Bez agencijskih cena i bez čekanja nedeljama. Pravimo sajt i objave zbog kojih vas kupci zovu, a vi od prvog dana tačno znate koliko plaćate i kada je gotovo.</p>
+      <div class="ctas"><a class="btn btn-lime" href="#kontakt" data-i="cta1">Zatraži besplatan predlog</a><a class="btn btn-out" href="#cene" data-i="cta2">Pogledaj cene</a></div>
+      <div class="trust"><span data-i="tr1">Cena unapred, bez doplata</span><span data-i="tr2">Plaćate kad vam se dopadne dizajn</span><span data-i="tr3">Uvek dostupni na Viberu</span></div>
+    </div>
+  </div>
+  <div class="stage" id="stage"><div class="belt" id="belt"></div></div>
+  <div class="pool"></div>
+</header>
+
+<div class="ticker"><div data-i="ticker">Izrada sajtova<span>/</span>Online prodavnice<span>/</span>Facebook · Instagram · TikTok<span>/</span>Tekstovi koji prodaju<span>/</span>SR · EN · DE<span>/</span>Izrada sajtova<span>/</span>Online prodavnice<span>/</span>Facebook · Instagram · TikTok<span>/</span>Tekstovi koji prodaju<span>/</span>SR · EN · DE<span>/</span></div></div>
+
+<section id="usluge"><div class="wrap">
+  <h2 data-i="svcT">Čime možemo <span class="hl">da pomognemo</span></h2>
+  <div class="svc2">
+    <article class="sv2">
+      <div class="sv2-vis" style="background-image:url(img/roaesim.jpg)"></div>
+      <div class="sv2-body">
+        <h3 data-i="a1t">Sajt</h3>
+        <p data-i="a1p">Većina vaših kupaca dolazi sa telefona, zato pravimo sajt koji se tamo otvara brzo i izgleda uredno. Dugme za Viber i WhatsApp je uvek pri ruci, pa vas kupac zove jednim klikom.</p>
+        <div class="sv2-meta"><b data-i="a1m">od 29.900 din</b><span data-i="a1d">gotovo za 3 do 14 dana</span></div>
+        <a class="sv2-link" href="#radovi" data-i="a1l">Pogledajte sajt za ROAESIM &rarr;</a>
+      </div>
+    </article>
+    <article class="sv2">
+      <div class="sv2-vis roa-vis"><div class="roa-post">
+  <div class="roa-top"><span class="roa-logo"></span><b>roaesim</b><em data-i="a2spon">Sponzorisano</em></div>
+  <div class="roa-art">
+    <div class="roa-txt"><small data-i="a2k">Putujete?</small><strong data-i="a2art">Sletite.<br>Skenirajte.<br><span>Online ste.</span></strong></div>
+    <div class="roa-qr"><i style="grid-area:1/1"></i><i style="grid-area:1/2"></i><i style="grid-area:1/3"></i><i style="grid-area:2/1"></i><i style="grid-area:2/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/2"></i><i style="grid-area:3/3"></i><i style="grid-area:1/6"></i><i style="grid-area:1/7"></i><i style="grid-area:1/8"></i><i style="grid-area:2/6"></i><i style="grid-area:2/8"></i><i style="grid-area:3/6"></i><i style="grid-area:3/7"></i><i style="grid-area:3/8"></i><i style="grid-area:6/1"></i><i style="grid-area:6/2"></i><i style="grid-area:6/3"></i><i style="grid-area:7/1"></i><i style="grid-area:7/3"></i><i style="grid-area:8/1"></i><i style="grid-area:8/2"></i><i style="grid-area:8/3"></i><i style="grid-area:1/5"></i><i style="grid-area:2/4"></i><i style="grid-area:4/2"></i><i style="grid-area:4/5"></i><i style="grid-area:4/7"></i><i style="grid-area:5/3"></i><i style="grid-area:5/4"></i><i style="grid-area:5/6"></i><i style="grid-area:5/8"></i><i style="grid-area:6/5"></i><i style="grid-area:6/7"></i><i style="grid-area:7/6"></i><i style="grid-area:7/8"></i><i style="grid-area:8/5"></i><i style="grid-area:8/7"></i><i style="grid-area:4/1"></i><i style="grid-area:5/1"></i><i style="grid-area:7/4"></i><i style="grid-area:2/5"></i><i style="grid-area:4/8"></i></div>
+    <div class="roa-price" data-i="a2price">od 2,99 &euro;</div>
+  </div>
+  <div class="roa-chips"><span data-i="a2c1">Italija</span><span data-i="a2c2">Grčka</span><span data-i="a2c3">Nemačka</span><span>+200</span></div>
+</div></div>
+      <div class="sv2-body">
+        <h3 data-i="a2t">Objave za mreže</h3>
+        <p data-i="a2p">Vi nam pošaljete slike sa telefona i kažete šta je na akciji. Mi napravimo objave za Facebook, Instagram i TikTok i objavimo ih u pravo vreme.</p>
+        <div class="sv2-meta"><b data-i="a2m">od 7.900 din mesečno</b><span data-i="a2d">4, 10 ili 30 objava</span></div>
+        <a class="sv2-link" href="#cene" data-i="a2l">Uporedite pakete &rarr;</a>
+      </div>
+    </article>
+    <article class="sv2">
+      <div class="sv2-vis txt-vis"><div class="ba-mini"><small data-i="a3pre">Pre</small><s>Termos boca 750ml, nerđajući čelik.</s><small data-i="a3posle">Posle</small><span data-i="a3after">Kafa topla do podneva, voda hladna do kraja treninga.</span></div></div>
+      <div class="sv2-body">
+        <h3 data-i="a3t">Tekstovi</h3>
+        <p data-i="a3p">Ako ste opise prepisali od proizvođača, kupac nema razlog da kupi baš kod vas. Napišemo ih ispočetka, na srpskom, engleskom ili nemačkom.</p>
+        <div class="sv2-meta"><b data-i="a3m">od 8.900 din</b><span data-i="a3d">30 opisa za 48 sati</span></div>
+        <a class="sv2-link" href="#kontakt" data-i="a3l">Pošaljite link prodavnice &rarr;</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="radovi"><div class="wrap">
+  <h2 data-i="wT">Naši <span class="hl">radovi</span></h2>
+  <p style="color:var(--muted);max-width:620px" data-i="wP">Pravi biznisi, pravi rezultati. Svaki projekat možete otvoriti i pogledati uživo.</p>
+  <div class="works">
+    <article class="case" style="--glow:rgba(229,57,53,.35)">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>karambolgroup.com</span></div><div class="img" style="background-image:url(img/karambolgroup.jpg)"></div></div>
+      <div><span class="tag" data-i="c1tag">Sajt i prodavnica · Industrija</span><h3>Karambol Group</h3><p data-i="c1p">Porodična firma koja od 1966. radi remont motora. Napravili smo sajt koji jednim pogledom pokazuje 60 godina iskustva i prodaje delove online.</p>
+      <ul class="did"><li data-i="c1a">Sajt na srpskom</li><li data-i="c1b">Online prodavnica delova</li><li data-i="c1c">WhatsApp i Viber kontakt</li><li data-i="c1d">Industrijski dizajn</li></ul>
+      <a class="live" href="https://karambolgroup.com/sr/" target="_blank" rel="noopener" data-i="live">Pogledaj uživo &rarr;</a></div>
+    </article>
+    <article class="case" style="--glow:rgba(66,133,244,.35)">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>lolapos.com</span></div><div class="img" style="background-image:url(img/lolapos-kasa.jpg)"></div></div>
+      <div><span class="tag" data-i="c2tag">Aplikacija koju smo napravili · Fiskalna kasa</span><h3>LOLA POS</h3><p data-i="c2p">Napravili smo kompletan program za fiskalnu kasu: Android aplikaciju (APK), Windows verziju i sajt. Poreska uprava Srbije ga je odobrila kao ESIR (broj 1809/2.4). Račun se fiskalizuje, štampa i automatski proknjiži.</p>
+      <ul class="did"><li data-i="c2a">Android aplikacija (APK)</li><li data-i="c2b">Windows kasa</li><li data-i="c2c">TaxCore i QR kod</li><li data-i="c2d">Kasiri sa PIN-om</li></ul>
+      <a class="live" href="https://lolapos.com/#android" target="_blank" rel="noopener" data-i="live">Pogledaj uživo &rarr;</a><p style="margin-top:14px;font-size:14px;color:var(--muted)" data-i="c2buy">Želite LOLA POS za svoju radnju? Pakete i cene pogledajte na <a href="https://lolapos.com/#cenovnik" target="_blank" rel="noopener" style="color:var(--lime)">lolapos.com</a>.</p></div>
+    </article>
+    <article class="case" style="--glow:rgba(212,255,58,.25)">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>roaesim.com</span></div><div class="img" style="background-image:url(img/roaesim.jpg)"></div></div>
+      <div><span class="tag" data-i="c3tag">Sajt i online prodaja · Putovanja</span><h3>ROAESIM</h3><p data-i="c3p">Online prodavnica eSIM paketa za više od 200 destinacija. Kupac izabere zemlju, plati i odmah dobije QR kod.</p>
+      <ul class="did"><li data-i="c3a">Online plaćanje</li><li data-i="c3b">200+ destinacija</li><li data-i="c3c">Više jezika</li><li data-i="c3d">Korisnički nalog</li></ul>
+      <a class="live" href="https://roaesim.com" target="_blank" rel="noopener" data-i="live">Pogledaj uživo &rarr;</a></div>
+    </article>
+    <article class="case" style="--glow:rgba(255,122,82,.35)">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>intaxexpert.com</span></div><div class="img" style="background-image:url(img/intaxexpert.jpg)"></div></div>
+      <div><span class="tag" data-i="c4tag">Sajt · Računovodstvo</span><h3>Intax Expert</h3><p data-i="c4p">Sajt za računovodstvenu agenciju sa katalogom fiskalnih kasa, porudžbinom i animiranim uvodom.</p>
+      <ul class="did"><li data-i="c4a">Više jezika</li><li data-i="c4b">Katalog sa cenama</li><li data-i="c4c">Tamna i svetla tema</li><li data-i="c4d">Animacije</li></ul>
+      <a class="live" href="https://intaxexpert.com" target="_blank" rel="noopener" data-i="live">Pogledaj uživo &rarr;</a></div>
+    </article>
+    <article class="case" style="--glow:rgba(139,123,255,.35)">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>lolapos.com</span></div><div class="img" style="background-image:url(img/lolapos.jpg)"></div></div>
+      <div><span class="tag" data-i="c5tag">Sajt · Softver</span><h3>LOLA soft</h3><p data-i="c5p">Sajt za softver koji spaja kasu i knjigovodstvo, sa jasnim cenovnikom i besplatnom probom.</p>
+      <ul class="did"><li data-i="c5a">Cenovnik paketa</li><li data-i="c5b">Prijava i proba</li><li data-i="c5c">Moderan, čist dizajn</li><li data-i="c5d">SEF e-Faktura</li></ul>
+      <a class="live" href="https://lolapos.com" target="_blank" rel="noopener" data-i="live">Pogledaj uživo &rarr;</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="cene"><div class="wrap">
+  <h2 data-i="pT1">Izrada <span class="hl">sajtova</span></h2>
+  <p style="color:var(--muted)" data-i="pP1">Plaćate jednom. Bez mesečne pretplate za izradu.</p>
+  <div class="prices">
+    <div class="p"><h3 data-i="v1">Vizitka</h3><div class="amt">29.900 <small>din</small></div><ul><li data-i="v1a">Jedna moderna stranica</li><li data-i="v1b">Usluge, galerija, kontakt</li><li data-i="v1c">Viber i WhatsApp dugmad</li><li data-i="v1d">Gotovo za 3 do 5 dana</li></ul><a class="btn btn-out" href="#kontakt" data-pkg="Vizitka" data-i="pick">Izaberi</a></div>
+    <div class="p hot"><h3 data-i="v2">Biznis</h3><div class="amt">59.900 <small>din</small></div><ul><li data-i="v2a">Do 6 stranica</li><li data-i="v2b">2 jezika po izboru</li><li data-i="v2c">Tekstovi uključeni</li><li data-i="v2d">Osnovni SEO za Google</li></ul><a class="btn btn-lime" href="#kontakt" data-pkg="Biznis" data-i="pick">Izaberi</a></div>
+    <div class="p"><h3 data-i="v3">Prodavnica</h3><div class="amt"><span data-i="from">od</span> 99.900 <small>din</small></div><ul><li data-i="v3a">Katalog proizvoda</li><li data-i="v3b">Porudžbine i plaćanje</li><li data-i="v3c">Više jezika</li><li data-i="v3d">Opisi proizvoda uključeni</li></ul><a class="btn btn-out" href="#kontakt" data-pkg="Prodavnica" data-i="quote">Zatraži ponudu</a></div>
+  </div>
+  <div style="height:90px"></div>
+  <h2 data-i="pT2">Objave <span class="hl">mesečno</span></h2>
+  <p style="color:var(--muted)" data-i="pP2">Facebook, Instagram i TikTok. Dizajn i tekst uključeni.</p>
+  <div class="prices">
+    <div class="p"><h3>Start</h3><div class="amt">7.900 <small data-i="mo">din/mes</small></div><ul><li data-i="o1a">4 objave mesečno</li><li data-i="o1b">Dizajn i tekst</li><li data-i="o1c">Sve tri mreže</li></ul><a class="btn btn-out" href="#kontakt" data-pkg="Objave Start" data-i="pick">Izaberi</a></div>
+    <div class="p hot"><h3 data-i="o2">Rast</h3><div class="amt">16.900 <small data-i="mo">din/mes</small></div><ul><li data-i="o2a">10 objava mesečno</li><li data-i="o2b">Objavljujemo umesto vas</li><li data-i="o2c">Mesečni izveštaj</li></ul><a class="btn btn-lime" href="#kontakt" data-pkg="Objave Rast" data-i="pick">Izaberi</a></div>
+    <div class="p"><h3>Pro</h3><div class="amt">39.900 <small data-i="mo">din/mes</small></div><ul><li data-i="o3a">30 objava mesečno</li><li data-i="o3b">Kampanje i akcije</li><li data-i="o3c">Mesečni izveštaj</li></ul><a class="btn btn-out" href="#kontakt" data-pkg="Objave Pro" data-i="pick">Izaberi</a></div>
+  </div>
+  <p style="color:var(--muted);font-size:13px;margin-top:20px" data-i="pNote">Cene su bez PDV-a.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i="hT">Kako <span class="hl">radimo</span></h2>
+  <div class="steps">
+    <div class="st"><b>01</b><h3 data-i="h1t">Razgovor</h3><p data-i="h1p">Javite se. Za 15 minuta znamo šta vam treba.</p></div>
+    <div class="st"><b>02</b><h3 data-i="h2t">Besplatan predlog</h3><p data-i="h2p">Za 48 sati dobijate predlog dizajna i tačnu cenu.</p></div>
+    <div class="st"><b>03</b><h3 data-i="h3t">Izrada</h3><p data-i="h3p">Radimo brzo, a vi pratite napredak i dajete komentare.</p></div>
+    <div class="st"><b>04</b><h3 data-i="h4t">Lansiranje</h3><p data-i="h4p">Sajt ide online, kasa radi, objave izlaze po planu.</p></div>
+  </div>
+  <div class="promise">
+    <div class="pr"><b data-i="g1t">Fiksna cena</b><span data-i="g1p">Cenu znate unapred. Nema iznenađenja na kraju.</span></div>
+    <div class="pr"><b data-i="g2t">Predlog bez obaveze</b><span data-i="g2p">Prvi predlog dizajna je besplatan. Plaćate tek kada se dogovorimo.</span></div>
+    <div class="pr"><b data-i="g3t">Podrška posle</b><span data-i="g3p">Ne nestajemo posle lansiranja. Tu smo za izmene i pitanja.</span></div>
+  </div>
+</div></section>
+
+<section id="pitanja"><div class="wrap">
+  <h2 data-i="fT">Česta <span class="hl">pitanja</span></h2>
+  <details><summary data-i="f1q">Koliko traje izrada sajta?</summary><p data-i="f1a">Vizitka 3 do 5 dana, sajt za firmu 1 do 2 nedelje, prodavnica zavisi od broja proizvoda.</p></details>
+  <details><summary data-i="f2q">Da li objave pravite i za TikTok?</summary><p data-i="f2a">Da. Pravimo grafike i karusel objave za TikTok, Instagram i Facebook. Snimanje video materijala nije uključeno u cenu.</p></details>
+  <details><summary data-i="f3q">Da li pravite i aplikacije?</summary><p data-i="f3a">Da. Napravili smo LOLA POS, program za fiskalne kase sa Android aplikacijom, koji je Poreska uprava odobrila kao ESIR. Sam program za fiskalnu kasu prodajemo na <a href="https://lolapos.com" target="_blank" rel="noopener" style="color:var(--lime)">lolapos.com</a>, a za aplikaciju po meri pošaljite upit ovde.</p></details>
+  <details><summary data-i="f4q">Kako se plaća?</summary><p data-i="f4a">Na račun firme po fakturi ili IPS QR kodom. Za svaku uslugu izdajemo račun.</p></details>
+</div></section>
+
+<section id="kontakt"><div class="wrap contact">
+  <div><h2 data-i="kT">Hajde da <span class="hl">počnemo.</span></h2><p style="color:var(--muted)" data-i="kP">Pošaljite upit i za 24 sata dobijate besplatan predlog. Bez obaveze.</p>
+    <div class="direct"><a id="mailLink" href="#"><span>Email</span><span id="mailText"></span></a><a id="viberLink" href="#"><span>Viber</span><span data-i="msg">Pošalji poruku</span></a><a id="waLink" href="#"><span>WhatsApp</span><span data-i="msg">Pošalji poruku</span></a></div></div>
+  <form id="form">
+    <label for="f-name" data-i="l1">Ime i prezime</label><input id="f-name" required>
+    <label for="f-biz" data-i="l2">Firma</label><input id="f-biz">
+    <label for="f-pkg" data-i="l3">Šta vam treba?</label>
+    <select id="f-pkg"><option value="Savet" data-i="o0">Nisam siguran, želim savet</option><option>Vizitka</option><option>Biznis</option><option>Prodavnica</option><option>Objave Start</option><option>Objave Rast</option><option>Objave Pro</option><option>Aplikacija po meri</option></select>
+    <label for="f-msg" data-i="l4">Poruka</label><textarea id="f-msg" rows="4"></textarea>
+    <button class="btn btn-lime" type="submit" data-i="send">Pošalji upit</button>
+    <p class="fnote" data-i="fnote">Slanjem upita prihvatate <a href="uslovi.html">Uslove korišćenja</a> i <a href="privatnost.html">Politiku privatnosti</a>.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap fl"><span>Bayside Web · Powered by <a href="https://intaxexpert.com" target="_blank" rel="noopener">Intax Expert</a> · PIB 112906757</span><span><a href="uslovi.html" data-i="ft1">Uslovi korišćenja</a> · <a href="privatnost.html" data-i="ft2">Politika privatnosti</a> · <a href="#" id="cookieSettings" data-i="ft3">Podešavanja kolačića</a></span></div></footer>
+<div class="ck" id="ck" role="dialog" aria-live="polite" aria-label="Kolačići" hidden><p data-i="ckP">Koristimo neophodne kolačiće da bi sajt radio i, uz vašu saglasnost, analitičke kolačiće da bismo ga poboljšali. Više u <a href="privatnost.html">Politici privatnosti</a>.</p><div class="ck-b"><button class="btn btn-out" id="ckNo" data-i="ckNo">Samo neophodni</button><button class="btn btn-lime" id="ckYes" data-i="ckYes">Prihvatam sve</button></div></div>
+<a class="float" href="#kontakt" data-i="float">Besplatan predlog</a>
+
+<script src="b-shared.js"></script>
+<script>
+const CONFIG={email:"intaxexpert@gmail.com",viber:"381638219109",whatsapp:"381638219109"};
+document.getElementById('mailText').textContent=CONFIG.email;
+document.getElementById('mailLink').href='mailto:'+CONFIG.email;
+document.getElementById('viberLink').href='viber://chat?number=%2B'+CONFIG.viber;
+document.getElementById('waLink').href='https://wa.me/'+CONFIG.whatsapp;
+
+/* ===== Prevodi ===== */
+const EN={nav1:"Services",nav2:"Work",nav3:"Pricing",nav4:"Contact",navcta:"Free proposal",
+kicker:"Websites and social media for businesses in Serbia",h1a:"You never get",h1b:"a second chance at",h1c:"<b>a first impression.</b>",
+sub:"No agency prices and no waiting for weeks. We build a website and posts that make customers call you, and from day one you know exactly what you pay and when it is ready.",
+cta1:"Get a free proposal",cta2:"See pricing",tr1:"Price upfront, no extras",tr2:"Pay once you like the design",tr3:"Always reachable on Viber",
+ticker:"Website design<span>/</span>Online stores<span>/</span>Facebook · Instagram · TikTok<span>/</span>Copy that sells<span>/</span>SR · EN · DE<span>/</span>Website design<span>/</span>Online stores<span>/</span>Facebook · Instagram · TikTok<span>/</span>Copy that sells<span>/</span>SR · EN · DE<span>/</span>",
+svcT:'How we <span class="hl">can help</span>',a1t:"Website",a1p:"Most of your customers come from their phones, so we build a site that opens fast there and looks clean. The Viber and WhatsApp button is always in reach, so a customer can call you with one tap.",a1m:"from 29,900 RSD",a1d:"ready in 3 to 14 days",a1l:"See the ROAESIM site &rarr;",
+a2art:"Land.<br>Scan.<br><span>You're online.</span>",a2spon:"Sponsored",a2k:"Travelling?",a2price:"from &euro;2.99",a2c1:"Italy",a2c2:"Greece",a2c3:"Germany",a2t:"Social media posts",a2p:"You send us photos from your phone and tell us what's on sale. We create posts for Facebook, Instagram and TikTok and publish them at the right time.",a2m:"from 7,900 RSD a month",a2d:"4, 10 or 30 posts",a2l:"Compare plans &rarr;",
+a3pre:"Before",a3posle:"After",a3after:"Coffee hot until noon, water cold until the end of your workout.",a3t:"Copywriting",a3p:"If your descriptions are copied from the manufacturer, customers have no reason to buy from you. We rewrite them from scratch in Serbian, English or German.",a3m:"from 8,900 RSD",a3d:"30 descriptions in 48 hours",a3l:"Send us your store link &rarr;",
+s1t:"Websites",s1p:"A fast, modern website that works on phones and turns visitors into customers.",s1a:"Business card site, company site or online store",s1b:"In Serbian, English and German",s1c:"Viber, WhatsApp and contact form",
+s2t:"Copywriting",s2p:"Product descriptions and website copy that tell customers exactly why you.",s2a:"Unique descriptions for online stores",s2b:"Copy for every page of your site",s2c:"Serbian, English, German",
+s3t:"Posts",s3p:"Design and copy for Facebook, Instagram and TikTok, published on schedule.",s3a:"4, 10 or 30 posts per month",s3b:"We publish for you",s3c:"Monthly report",
+wT:'Our <span class="hl">work</span>',wP:"Real businesses, real results. Every project is live and you can open it.",
+c1tag:"Website and store · Industry",c1p:"A family business rebuilding engines since 1966. We built a site that shows 60 years of experience at a glance and sells parts online.",c1a:"Site in Serbian",c1b:"Online parts store",c1c:"WhatsApp and Viber contact",c1d:"Industrial design",
+c2tag:"An app we built · POS",c2p:"We built a complete POS system: an Android app (APK), a Windows version and the website. The Serbian Tax Administration approved it as an ESIR (no. 1809/2.4). Receipts are fiscalized, printed and booked automatically.",c2a:"Android app (APK)",c2b:"Windows POS",c2c:"TaxCore and QR code",c2d:"Cashiers with PIN",
+c3tag:"Website and online sales · Travel",c3p:"An online store for eSIM plans in 200+ destinations. Customers pick a country, pay and instantly receive a QR code.",c3a:"Online payments",c3b:"200+ destinations",c3c:"Multiple languages",c3d:"Customer accounts",
+c4tag:"Website · Accounting",c4p:"A site for an accounting firm with a POS catalog, ordering and an animated intro.",c4a:"Multiple languages",c4b:"Catalog with prices",c4c:"Dark and light theme",c4d:"Animations",
+c5tag:"Website · Software",c5p:"A site for software that connects POS and bookkeeping, with clear pricing and a free trial.",c5a:"Pricing plans",c5b:"Sign-up and trial",c5c:"Clean, modern design",c5d:"SEF e-invoicing",
+live:"View live &rarr;",pT1:'Website <span class="hl">design</span>',pP1:"Pay once. No monthly fee for the build.",v1:"Business card",v1a:"One modern page",v1b:"Services, gallery, contact",v1c:"Viber and WhatsApp buttons",v1d:"Ready in 3 to 5 days",
+v2:"Business",v2a:"Up to 6 pages",v2b:"2 languages of your choice",v2c:"Copywriting included",v2d:"Basic Google SEO",v3:"Online store",v3a:"Product catalog",v3b:"Orders and payments",v3c:"Multiple languages",v3d:"Product descriptions included",
+from:"from",pick:"Choose",quote:"Request a quote",pT2:'Monthly <span class="hl">posts</span>',pP2:"Facebook, Instagram and TikTok. Design and copy included.",mo:"RSD/mo",
+o1a:"4 posts per month",o1b:"Design and copy",o1c:"All three networks",o2:"Growth",o2a:"10 posts per month",o2b:"We publish for you",o2c:"Monthly report",o3a:"30 posts per month",o3b:"Campaigns and promotions",o3c:"Monthly report",
+pNote:"Prices exclude VAT.",hT:'How we <span class="hl">work</span>',h1t:"Talk",h1p:"Get in touch. In 15 minutes we know what you need.",h2t:"Free proposal",h2p:"Within 48 hours you get a design proposal and an exact price.",h3t:"Build",h3p:"We work fast while you follow progress and give feedback.",h4t:"Launch",h4p:"The site goes live, the POS runs, posts go out on schedule.",
+g1t:"Fixed price",g1p:"You know the price upfront. No surprises at the end.",g2t:"No-obligation proposal",g2p:"The first design proposal is free. You pay only once we agree.",g3t:"Support after",g3p:"We don't disappear after launch. We're here for changes and questions.",
+fT:'Frequently asked <span class="hl">questions</span>',f1q:"How long does a website take?",f1a:"A business card site 3 to 5 days, a company site 1 to 2 weeks, a store depends on the number of products.",f2q:"Do you make posts for TikTok too?",f2a:"Yes. We make graphics and carousel posts for TikTok, Instagram and Facebook. Video filming is not included.",f3q:"Do you build apps too?",f3a:"Yes. We built LOLA POS, POS software with an Android app that the Serbian Tax Administration approved as an ESIR. The POS software itself is sold at <a href=\"https://lolapos.com\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--lime)\">lolapos.com</a>; for a custom app, send us an inquiry here.",c2buy:"Want LOLA POS for your shop? See plans and prices at <a href=\"https://lolapos.com/#cenovnik\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--lime)\">lolapos.com</a>.",f4q:"How do I pay?",f4a:"By bank transfer against an invoice or by IPS QR code. We issue an invoice for every service.",
+kT:'Let\'s <span class="hl">get started.</span>',kP:"Send an inquiry and get a free proposal within 24 hours. No obligation.",msg:"Send a message",l1:"Full name",l2:"Company",l3:"What do you need?",o0:"Not sure, I'd like advice",l4:"Message",send:"Send inquiry",float:"Free proposal",ft1:"Terms of use",ft2:"Privacy policy",ft3:"Cookie settings",ckP:"We use essential cookies to make the site work and, with your consent, analytics cookies to improve it. More in our <a href=\"privatnost.html\">Privacy policy</a>.",ckNo:"Essential only",ckYes:"Accept all",fnote:"By sending an inquiry you accept our <a href=\"uslovi.html\">Terms of use</a> and <a href=\"privatnost.html\">Privacy policy</a>."};
+const SR={}; document.querySelectorAll('[data-i]').forEach(e=>{ if(!(e.dataset.i in SR)) SR[e.dataset.i]=e.innerHTML; });
+const TAGS={sr:{'Sajt':'Sajt','Sajt i prodavnica':'Sajt i prodavnica','Softver · Android APK':'Softver · Android APK'},en:{'Sajt':'Website','Sajt i prodavnica':'Website & store','Softver · Android APK':'Software · Android APK'}};
+let lang='sr';
+function setLang(l){
+  lang=l; const D=l==='en'?EN:SR;
+  document.querySelectorAll('[data-i]').forEach(e=>{ const v=D[e.dataset.i]; if(v!==undefined) e.innerHTML=v; });
+  document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  buildBelt(); try{localStorage.setItem('bw-lang',l);}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ===== Pojas kartica ===== */
+const belt=document.getElementById('belt'), stage=document.getElementById('stage');
+const POSTS_EN={'Motor ne bacate. Motor obnavljamo.':"Don't scrap your engine. We rebuild it.",'Fiskalna kasa za 20.000 din.':'POS register for 20,000 RSD.','Sletite i budite online.':'Land and be online.','Naplati. Fiskalizuj. Proknjiži.':'Charge. Fiscalize. Book.','Odobren od Poreske uprave Srbije':'Approved by the Serbian Tax Administration'};
+let els=[];
+function buildBelt(){
+  belt.innerHTML='';
+  const list=[...BW_PANELS,...BW_PANELS].map(p=>{const q={...p};
+    if(q.tag) q.tag=TAGS[lang][q.tag]||q.tag;
+    if(lang==='en'){ if(q.t) q.t=POSTS_EN[q.t]||q.t; if(q.s) q.s=POSTS_EN[q.s]||q.s; if(q.k) q.k=q.k.replace('Objava','Post'); if(q.cp) q.cp=''; }
+    return q;});
+  els=list.map(p=>{const e=bwPanel(p); belt.appendChild(e); return e;});
+}
+let off=0; const speed=.7, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isDown=bwDrag(stage,(dx,end)=>{ if(!end) off-=dx; });
+(function tick(){
+  if(!isDown() && !still) off+=speed;
+  const N=els.length, w=innerWidth<900?170:235, total=w*N, half=total/2;
+  els.forEach((e,i)=>{ let x=((i*w-off)%total+total)%total; if(x>half) x-=total;
+    const k=x/(innerWidth*.55), rot=-k*38, z=-k*k*260;
+    e.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg)`;
+    e.style.visibility=Math.abs(k)>1.35?'hidden':'visible';
+    e.style.filter=`brightness(${(1-Math.min(Math.abs(k),1)*.5).toFixed(2)})`; });
+  requestAnimationFrame(tick);
+})();
+
+/* ===== Svemir: mirno nebo sa Mlečnim putem, preko cele strane ===== */
+(function(){
+  const c=document.getElementById('sky'), ctx=c.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,stars=[],band=[],neb=[];
+  const g=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+  function pt(u,o){const x0=-W*.15,y0=H*1.1,x1=W*1.15,y1=-H*.2,dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);return[x0+dx*u-dy/L*o,y0+dy*u+dx/L*o];}
+  function build(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    stars=Array.from({length:Math.round(W*H/2200)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,a:Math.random()*.7+.2,t:Math.random()*6.3,s:Math.random()*.015+.004}));
+    band=Array.from({length:Math.round(W*H/300)},()=>({u:Math.random(),o:g()*H*.1,r:Math.random()*.9+.15,a:Math.random()*.5+.12}));
+    neb=Array.from({length:28},(_,i)=>({u:i/27+Math.random()*.03,o:g()*H*.06,r:H*(.14+Math.random()*.18),c:['124,108,255','90,130,255','200,110,255','255,160,120','120,220,200'][Math.floor(Math.random()*5)],a:.08+Math.random()*.09}));}
+  function draw(){
+    const bg=ctx.createRadialGradient(W*.55,H*.45,0,W*.55,H*.45,Math.max(W,H)*.85);bg.addColorStop(0,'#0e0b2a');bg.addColorStop(1,'#04030b');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    neb.forEach(n=>{const[x,y]=pt(n.u,n.o),r=ctx.createRadialGradient(x,y,0,x,y,n.r);r.addColorStop(0,`rgba(${n.c},${n.a})`);r.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=r;ctx.fillRect(x-n.r,y-n.r,n.r*2,n.r*2);});
+    ctx.globalCompositeOperation='source-over';
+    for(let i=0;i<16;i++){const[x,y]=pt(i/15,Math.sin(i*1.7)*H*.014),r=H*.07,dg=ctx.createRadialGradient(x,y,0,x,y,r);dg.addColorStop(0,'rgba(4,3,12,.32)');dg.addColorStop(1,'rgba(4,3,12,0)');ctx.fillStyle=dg;ctx.fillRect(x-r,y-r,r*2,r*2);}
+    ctx.globalCompositeOperation='lighter';
+    band.forEach(s=>{const[x,y]=pt(s.u,s.o);ctx.fillStyle=`rgba(225,225,255,${s.a})`;ctx.fillRect(x,y,s.r,s.r);});
+    stars.forEach(s=>{if(!still)s.t+=s.s;const a=s.a*(.65+.35*Math.sin(s.t));ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();});
+    ctx.globalCompositeOperation='source-over';
+    if(!still) requestAnimationFrame(draw);
+  }
+  build();addEventListener('resize',()=>{build();if(still)draw();});draw();
+})();
+
+
+/* ===== Kolačići ===== */
+(function(){
+  const ck=document.getElementById('ck');
+  const get=()=>{try{return JSON.parse(localStorage.getItem('bw-consent')||'null');}catch(e){return null;}};
+  const save=v=>{try{localStorage.setItem('bw-consent',JSON.stringify({v,t:Date.now()}));}catch(e){}};
+  function loadOptional(){ /* Ovde kasnije ubaciti Meta Pixel ili Google Analytics. Učitava se samo uz saglasnost. */ }
+  const c=get(); const expired=!c||Date.now()-c.t>365*864e5;
+  if(expired) ck.hidden=false; else if(c.v==='all') loadOptional();
+  document.getElementById('ckYes').onclick=()=>{save('all');ck.hidden=true;loadOptional();};
+  document.getElementById('ckNo').onclick=()=>{save('essential');ck.hidden=true;};
+  document.getElementById('cookieSettings').onclick=e=>{e.preventDefault();ck.hidden=false;};
+})();
+/* ===== Formular ===== */
+document.querySelectorAll('[data-pkg]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('f-pkg').value=b.dataset.pkg;}));
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+  const body=`Ime: ${v('f-name')}\nFirma: ${v('f-biz')}\nPaket: ${v('f-pkg')}\n\n${v('f-msg')}`;
+  location.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Upit: '+v('f-pkg'))+'&body='+encodeURIComponent(body);});
+
+let saved='sr'; try{saved=localStorage.getItem('bw-lang')||'sr';}catch(e){}
+setLang(saved);
+</script>
+</body></html>
