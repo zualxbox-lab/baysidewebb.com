@@ -427,8 +427,8 @@ document.getElementById('form').addEventListener('submit',async e=>{e.preventDef
   const label=btn.textContent; btn.disabled=true; btn.textContent=T.w; m.hidden=true;
   const txt=`Upit sa sajta Bayside Web\nIme: ${v('f-name')}\nFirma: ${v('f-biz')}\nKontakt: ${v('f-contact')}\nPaket: ${v('f-pkg')}\n${v('f-msg')}`;
   const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),8000);
-  try{ const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.email,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:'Novi upit sa sajta: '+v('f-pkg'),_template:'table',_captcha:'false',Ime:v('f-name'),Firma:v('f-biz'),Kontakt:v('f-contact'),Paket:v('f-pkg'),Poruka:v('f-msg')})});
+  try{ const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:'b65c5575-e8e5-4e1b-89e7-0bd0860e93e7',subject:'Novi upit sa sajta: '+v('f-pkg'),from_name:'Bayside Web sajt',botcheck:'',Ime:v('f-name'),Firma:v('f-biz'),Kontakt:v('f-contact'),Paket:v('f-pkg'),Poruka:v('f-msg')})});
     const d=await r.json(); if(!r.ok||String(d.success)!=='true') throw 0; m.textContent=T.ok; m.className='fmsg ok'; e.target.reset(); }
   catch(x){ m.textContent=T.err+' '; const l=document.createElement('a'); l.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(txt); l.target='_blank'; l.rel='noopener'; l.className='btn btn-lime'; l.style.cssText='margin-top:10px;display:flex;justify-content:center'; l.textContent=T.wa; m.appendChild(l); m.className='fmsg bad'; }
   clearTimeout(tm);
