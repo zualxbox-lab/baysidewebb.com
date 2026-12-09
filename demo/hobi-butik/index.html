@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOBI – Bujanoc</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#fff;--ink:#000;--mut:#767676;--line:#e5e5e5;--soft:#f2f2f0;--accent:#000;--onaccent:#fff;--sale:#b3001b;--fh:Jost,sans-serif;--fb:Jost,sans-serif;--r:0;--rs:0;--rb:0;--ratio:2/3}
+body{font-weight:400;letter-spacing:.01em}
+h1,h2,h3{font-family:var(--fh);font-weight:400;text-transform:uppercase;letter-spacing:.14em;line-height:1.15}
+.demo{font-size:11px;text-align:center;padding:5px;color:#888;letter-spacing:.06em}
+header{position:fixed;top:24px;left:0;right:0;z-index:40;transition:.4s;color:#fff}
+header.s{top:0;background:rgba(255,255,255,.96);color:#000;backdrop-filter:blur(8px)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.navl{display:flex;gap:26px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.navl a{opacity:.85}.navl a:hover{opacity:1}.navl .sale{color:inherit;border-bottom:1px solid currentColor}
+.logo{font-size:34px;font-weight:500;letter-spacing:.55em;padding-left:.55em;text-align:center}
+.logo small{display:block;font-size:9px;letter-spacing:.6em;margin-top:2px;opacity:.75;font-weight:400}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;letter-spacing:.18em}
+.right .lang{margin-right:10px}
+.search{display:flex;align-items:center;gap:6px;border-bottom:1px solid currentColor;padding:4px 0;margin-right:10px;width:170px}.search input{border:0;background:none;color:inherit;font:inherit;outline:none;width:100%;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.search input::placeholder{color:inherit;opacity:.7}.search svg.i{width:16px;height:16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;height:100vh;min-height:620px}
+.hero a{position:relative;overflow:hidden;color:#fff}.hero img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.hero a:hover img{transform:scale(1.03)}
+.hero a:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.45))}
+.hero .tx{position:absolute;left:40px;bottom:46px;z-index:2}.hero .tx small{font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.hero .tx h1{font-size:clamp(28px,3.2vw,46px);margin:10px 0 18px;letter-spacing:.18em}
+.ul{display:inline-block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px}
+section{padding:110px 0}.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px;gap:16px;flex-wrap:wrap}
+.sh h2{font-size:22px;letter-spacing:.3em}.sh .ul{color:var(--ink)}
+.tabs{display:flex;gap:26px}.tabs button{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding-bottom:4px}.tabs button.on{color:var(--ink);border-bottom:1px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:50px 6px}
+.card .heart{background:transparent}.card .lab i{background:transparent!important;color:var(--ink);padding:0;font-weight:500;letter-spacing:.16em}.card .lab .s{color:var(--sale)!important}
+.qa{background:rgba(255,255,255,.92)}
+.meta{padding:14px 6px 0}.meta .br{display:none}.meta h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;font-weight:400}.price{font-weight:400;font-size:13px;letter-spacing:.06em}
+.ed{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:80px}.ed .im{aspect-ratio:4/5;overflow:hidden}
+.ed .k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}.ed h2{font-size:clamp(26px,2.6vw,38px);margin:18px 0 22px;letter-spacing:.16em}
+.ed p{color:#444;font-size:16px;line-height:1.75;max-width:440px;margin-bottom:30px}.ed ol{list-style:none;margin-bottom:34px;counter-reset:s}
+.ed li{counter-increment:s;padding:14px 0;border-top:1px solid var(--line);font-size:14px;letter-spacing:.06em;display:flex;gap:18px}.ed li:before{content:"0" counter(s);color:var(--mut)}
+.bfband{background:var(--soft);padding:90px 0}.bfband .sh h2{color:var(--sale)}
+.bfband .grid{grid-template-columns:repeat(5,1fr);gap:40px 6px}
+.store{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.store .tx{padding:90px 60px}.store h2{font-size:24px;letter-spacing:.24em;margin:16px 0 22px}.store ul{list-style:none;margin:26px 0 34px;display:grid;gap:14px;font-size:14px}.store li{display:flex;gap:12px;align-items:center}
+.store iframe{width:100%;height:100%;min-height:440px;border:0;filter:grayscale(1)}
+.shopbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;gap:16px;flex-wrap:wrap}.shopbar select{border:0;border-bottom:1px solid var(--ink);font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 0;background:#fff}
+.shop{display:grid;grid-template-columns:220px 1fr;gap:50px}.filters h4{font-weight:500}#shopGrid{grid-template-columns:repeat(3,1fr)}
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.ig a{aspect-ratio:3/4;overflow:hidden}
+.news{text-align:center;padding:100px 0;border-top:1px solid var(--line)}.news h2{font-size:20px;letter-spacing:.3em}.news p{color:var(--mut);margin:14px 0 30px}
+.news form{display:flex;max-width:460px;margin:0 auto;border-bottom:1px solid var(--ink)}.news input{flex:1;border:0;padding:12px 0;font:inherit;outline:none;letter-spacing:.06em}.news button{font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:60px 0 30px;font-size:12.5px;letter-spacing:.08em}footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h5{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;margin-bottom:16px}footer li{list-style:none;margin:10px 0;color:var(--mut)}
+footer .copy{margin-top:50px;display:flex;justify-content:space-between;color:var(--mut);flex-wrap:wrap;gap:10px}
+.btn.primary{letter-spacing:.24em;font-weight:400}
+@media(max-width:1000px){.navl{display:none}.hd{grid-template-columns:auto 1fr auto}.logo{text-align:left;font-size:26px;letter-spacing:.4em}.hero{grid-template-columns:1fr;height:auto}.hero a{height:78vh}.ed,.store{grid-template-columns:1fr;gap:40px}.store .tx{padding:60px 24px}.grid,.bfband .grid{grid-template-columns:repeat(2,1fr)}.shop{grid-template-columns:1fr}#shopGrid{grid-template-columns:repeat(2,1fr)}.ig{grid-template-columns:repeat(3,1fr)}footer .cols{grid-template-columns:1fr 1fr}.search{display:none}}
+@media(max-width:700px){.hero .tx{left:20px;bottom:30px}section{padding:70px 0}.grid,#shopGrid,.bfband .grid{gap:34px 4px}.right .lang{margin-right:0}}
+</style>
+</head>
+<body>
+<div class="demo" data-t="demo"></div>
+<header id="hdr"><div class="w hd">
+<nav class="navl"><a href="#shop" data-g="M" data-t="men"></a><a href="#shop" data-g="F" data-t="women"></a><a href="#shop" data-c="suits" data-t="c_suits"></a><a href="#bf" class="sale" data-t="bf"></a></nav>
+<a class="logo" href="#">HOBI<small>BUJANOC</small></a>
+<div class="right"><label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" data-tp="search"></label><div class="lang"><button data-lang="sq">SQ</button><button data-lang="sr">SR</button></div><button class="iconbtn" id="wlBtn" data-ta="wishlist"><svg class="i"><use href="#i-heart"/></svg><span class="badge" id="wlN" style="display:none">0</span></button><button class="iconbtn" id="cartBtn" data-ta="cart"><svg class="i"><use href="#i-bag"/></svg><span class="badge" id="cartN" style="display:none">0</span></button></div>
+</div></header>
+
+<div class="hero">
+<a href="#shop" data-g="M"><img src="ig/ig00.jpg" alt="" style="object-position:center 18%"><div class="tx"><small data-t="h1k"></small><h1 data-t="men"></h1><span class="ul" data-t="shopnow"></span></div></a>
+<a href="#shop" data-g="F"><img src="ig/ig16.jpg" alt="" style="object-position:center 28%"><div class="tx"><small data-t="ct4s"></small><h1 data-t="women"></h1><span class="ul" data-t="shopnow"></span></div></a>
+</div>
+
+<section><div class="w">
+<div class="sh rv"><h2 data-t="new"></h2><div class="tabs" id="tb2" data-tabs="nw"><button class="on" data-tb="all" data-t="c_all"></button><button data-tb="M" data-t="men"></button><button data-tb="F" data-t="women"></button></div></div>
+<div class="grid rv" id="nw" data-list="clean" data-n="8"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="w ed">
+<div class="im rv"><img src="ig/ig02.jpg" alt="" style="object-position:center 20%"></div>
+<div class="rv"><div class="k" data-t="pk"></div><h2 data-t="ph"></h2><p data-t="pp"></p><ol><li data-t="ps1"></li><li data-t="ps2"></li><li data-t="ps3"></li></ol><a class="btn primary" href="#shop" data-c="suits" data-t="pb"></a></div>
+</div></section>
+
+<div class="bfband" id="bf"><div class="w">
+<div class="sh rv"><h2 data-t="bfh"></h2><span class="mut" style="font-size:13px;letter-spacing:.1em" data-t="bfp"></span></div>
+<div class="grid" data-list="bf" data-n="10"></div>
+</div></div>
+
+<section id="shop"><div class="w">
+<div class="shopbar"><h2 id="shopTitle" style="font-size:20px;letter-spacing:.3em"></h2><div style="display:flex;gap:20px;align-items:center"><button class="ul mfo mf" data-t="filters"></button><span id="cnt" class="mut" style="font-size:12px;letter-spacing:.1em"></span><select id="sort"><option value="pop" data-t="s_pop"></option><option value="new" data-t="s_new"></option><option value="asc" data-t="s_asc"></option><option value="desc" data-t="s_desc"></option></select></div></div>
+<div class="shop">
+<aside class="filters" id="filters">
+<div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0;border:0;padding:0" data-t="filters"></h4><button class="x mfo" id="fClose"><svg class="i"><use href="#i-close"/></svg></button></div>
+<h4 data-t="f_gender"></h4><label><input type="checkbox" class="fg" value="M"> <span data-t="men"></span></label><label><input type="checkbox" class="fg" value="F"> <span data-t="women"></span></label>
+<h4 data-t="f_cat"></h4><div id="fcat"></div><h4 data-t="f_size"></h4><div class="sizes" id="fsize"></div>
+<h4><span data-t="f_price"></span> <span id="pv"></span></h4><input type="range" class="range" id="fprice" min="500" max="13000" value="13000" step="500">
+<h4 data-t="f_offer"></h4><label><input type="checkbox" id="fsale"> <span data-t="onsale"></span></label><label><input type="checkbox" id="fnew"> <span data-t="new"></span></label>
+<button class="btn primary" id="fReset" style="width:100%;margin-top:24px" data-t="f_reset"></button>
+</aside>
+<div class="grid" id="shopGrid"></div>
+</div></div></section>
+
+<div class="store"><div class="tx rv"><div data-t="stk" style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)"></div><h2 data-t="sth"></h2><p class="mut" data-t="stp"></p>
+<ul><li><svg class="i"><use href="#i-pin"/></svg><span data-t="st1"></span></li><li><svg class="i"><use href="#i-clock"/></svg><span data-t="st2"></span></li><li><svg class="i"><use href="#i-phone"/></svg><span data-t="st3"></span></li></ul><a class="ul" href="https://maps.google.com/?q=Bujanovac" target="_blank" rel="noopener" data-t="stb"></a></div>
+<iframe loading="lazy" title="Map" src="https://maps.google.com/maps?q=Bujanovac%2C%20Serbia&z=15&output=embed"></iframe></div>
+
+<section style="padding-bottom:0"><div class="w"><div class="sh"><h2 data-t="igh"></h2><a class="ul" href="https://www.instagram.com/butique_hobi_bujanoc/" target="_blank" rel="noopener">@butique_hobi_bujanoc</a></div></div><div class="ig" id="igGrid"></div></section>
+
+<div class="news"><div class="w"><h2 data-t="nh"></h2><p data-t="np"></p><form id="nf"><input type="email" required data-tp="email"><button data-t="nb"></button></form></div></div>
+
+<footer><div class="w"><div class="cols">
+<div><div class="logo" style="text-align:left;font-size:24px">HOBI<small>BUJANOC</small></div><p class="mut" style="margin-top:16px;max-width:300px;letter-spacing:.02em" data-t="fabout"></p></div>
+<div><h5 data-t="fshop"></h5><ul><li data-t="c_suits"></li><li data-t="c_jackets"></li><li data-t="c_knit"></li><li data-t="women"></li></ul></div>
+<div><h5 data-t="fhelp"></h5><ul><li data-t="fh1"></li><li data-t="fh2"></li><li data-t="fh3"></li><li data-t="fh4"></li></ul></div>
+<div><h5 data-t="fcontact"></h5><ul><li data-t="st1"></li><li>@butique_hobi_bujanoc</li><li data-t="cod"></li></ul></div>
+</div><div class="copy"><span>© 2026 HOBI</span><span data-t="credit"></span></div></div></footer>
+<a class="vib" href="#" id="vibBtn"><svg class="i"><use href="#i-chat"/></svg><span data-t="vib"></span></a>
+<script src="shop.js"></script>
+<script>const h=document.getElementById('hdr');const f=()=>h.classList.toggle('s',scrollY>40);addEventListener('scroll',f);f();</script>
+</body></html>

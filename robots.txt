@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /demo/hobi-butik/
 
 Sitemap: https://baysidewebb.com/rs/sitemap.xml
