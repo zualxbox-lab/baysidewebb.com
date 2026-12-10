@@ -44,9 +44,10 @@ const L=[{"id": "hobi", "name": "Butiku HOBI", "cat": "Butik veshjesh", "addr": 
 const OWNER='381638219109',KEY='bw_leads_v1';
 const ST=[['nr','S\'u përgjigj'],['no','Jo'],['int','I interesuar'],['mt','Takim'],['sold','Shitur']];
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+for(const k in S){if(S[k]&&S[k].m)S[k].m=S[k].m.replace(/Cena od 14\.999 RSD/g,'Cena 24.000 RSD')}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const intl=t=>{const d=(t||'').replace(/\D/g,'');return d?('+381'+d.replace(/^0/,'')):''};
-const msg=b=>b.demo?`Poštovani, napravili smo besplatan predlog sajta za ${b.name} – pogledajte na telefonu: ${b.demo}\nAko vam se dopada, javite se. Cena od 14.999 RSD, plaćate tek kad vidite gotov sajt. Bayside Web Co.`:`Poštovani, za ${b.name} možemo da napravimo moderan sajt sa menijem, mapom i dugmetom za poziv. Besplatan predlog šaljemo za 24h. Cena od 14.999 RSD. Bayside Web Co. – baysidewebb.com`;
+const msg=b=>b.demo?`Poštovani, napravili smo besplatan predlog sajta za ${b.name} – pogledajte na telefonu: ${b.demo}\nAko vam se dopada, javite se. Cena 24.000 RSD, plaćate tek kad vidite gotov sajt. Bayside Web Co.`:`Poštovani, za ${b.name} možemo da napravimo moderan sajt sa menijem, mapom i dugmetom za poziv. Besplatan predlog šaljemo za 24h. Cena 24.000 RSD. Bayside Web Co. – baysidewebb.com`;
 let filt='all';
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
 function stats(){const c={all:L.length};ST.forEach(([k])=>c[k]=0);c.none=0;L.forEach(b=>{const s=(S[b.id]||{}).s;if(s)c[s]++;else c.none++});
