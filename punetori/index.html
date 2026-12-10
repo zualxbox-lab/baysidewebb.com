@@ -24,13 +24,16 @@ textarea{width:100%;margin-top:10px;border:1px solid #e3e0da;border-radius:10px;
 .when{font-size:12px;color:#888;margin-top:6px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e2dc;padding:10px 14px;display:flex;gap:8px;z-index:20}
 .bar button{flex:1;border-radius:12px;padding:14px;font-weight:800}.bar .wa{background:#25d366;color:#fff}.bar .cp{background:#111;color:#fff}
+.msgbox{margin-top:12px;background:#f7f5f1;border-radius:12px;padding:10px}.ml{font-size:11.5px;font-weight:700;color:#8a6a4a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+textarea.sr{margin-top:0;min-height:120px;background:#fff;font-size:14px;line-height:1.45}
+.acts3{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.acts3 button{border-radius:10px;padding:11px 4px;font-weight:700;font-size:13px}.wa1{background:#25d366;color:#fff}.sms{background:#0a84ff;color:#fff}
 .tip{background:#fff8e6;border:1px solid #f1d99a;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:12px;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,120px);background:#111;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;transition:.3s;z-index:30}.toast.on{transform:translate(-50%,0)}
 </style></head><body>
 <div class="top"><h1>Lista e kontakteve – Bayside Web</h1><p>Beograd · Bujanoc · 33 biznese · shënimet ruhen në këtë telefon</p>
 <div class="stats" id="stats"></div></div>
 <div class="w">
-<div class="tip"><b>Si punohet:</b> 1) Shtyp <b>Thirr</b>. 2) Nëse janë të interesuar, dërgoja demon me <b>Viber</b> ose <b>Kopjo mesazhin</b>. 3) Shëno statusin dhe shënimet. 4) Në fund të ditës shtyp <b>Dërgo raportin</b>.</div>
+<div class="tip"><b>Si punohet:</b> 1) Shtyp <b>Thirr</b> – ose dërgo mesazhin në serbisht me <b>WhatsApp / SMS / Viber</b> (teksti është gati, me lidhjen e demos). 2) Shëno statusin dhe shënimet. 3) Në fund të ditës shtyp <b>Dërgo raportin</b>.</div>
 <input class="search" id="q" placeholder="Kërko emrin, kategorinë, lagjen…">
 <div id="list"></div>
 </div>
@@ -51,14 +54,21 @@ function stats(){const c={all:L.length};ST.forEach(([k])=>c[k]=0);c.none=0;L.for
 function render(){const q=document.getElementById('q').value.toLowerCase();
  document.getElementById('list').innerHTML=L.filter(b=>{const s=(S[b.id]||{}).s;return (filt==='all'||(filt==='none'?!s:s===filt))&&(!q||(b.name+' '+b.cat+' '+b.addr).toLowerCase().includes(q))}).map(b=>{const st=S[b.id]||{};const tel=intl(b.tel);
  return `<div class="c" data-id="${b.id}" data-s="${st.s||''}"><div class="cat">${b.cat} · ${b.city}</div><h2>${b.name}</h2><div class="ad">${b.addr}${b.tel?' · '+b.tel:''}${b.email?' · '+b.email:''}</div>
- <div class="acts"><a class="call ${tel?'':'dis'}" href="tel:${tel}">Thirr</a><a class="demo ${b.demo?'':'dis'}" href="${b.demo||'#'}" target="_blank" rel="noopener">Shiko demon</a>
- <a class="vib ${tel?'':'dis'}" href="viber://chat?number=${encodeURIComponent(tel)}">Viber</a><button class="copy" data-copy="${b.id}">Kopjo mesazhin</button></div>
+ <div class="acts"><a class="call ${tel?'':'dis'}" href="tel:${tel}">Thirr</a><a class="demo ${b.demo?'':'dis'}" href="${b.demo||'#'}" target="_blank" rel="noopener">Shiko demon</a></div>
+ <div class="msgbox"><div class="ml">Mesazhi në serbisht (mund ta ndryshosh)</div><textarea class="sr" data-m="${b.id}">${(st.m||msg(b)).replace(/</g,'&lt;')}</textarea>
+ <div class="acts3"><button class="wa1 ${tel?'':'dis'}" data-send="wa" data-id="${b.id}">WhatsApp</button><button class="sms ${tel?'':'dis'}" data-send="sms" data-id="${b.id}">SMS</button><button class="vib" data-send="vb" data-id="${b.id}">Viber</button><button class="copy" data-copy="${b.id}">Kopjo</button></div></div>
  <div class="st">${ST.map(([k,n])=>`<button data-v="${k}" class="${st.s===k?'on':''}">${n}</button>`).join('')}</div>
  <textarea placeholder="Shënime: kë fole, kur të thërrasim prapë…" data-n="${b.id}">${st.n||''}</textarea>${st.t?`<div class="when">Përditësuar: ${st.t}</div>`:''}</div>`}).join('')||'<p style="color:#888;text-align:center;padding:30px">Asnjë rezultat.</p>';stats()}
 document.addEventListener('click',async e=>{const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;render();return}
  const v=e.target.closest('.st button');if(v){const id=v.closest('.c').dataset.id;S[id]=S[id]||{};S[id].s=S[id].s===v.dataset.v?'':v.dataset.v;S[id].t=new Date().toLocaleString('sq');save();render();return}
- const c=e.target.closest('[data-copy]');if(c){const b=L.find(x=>x.id===c.dataset.copy);try{await navigator.clipboard.writeText(msg(b));toast('Mesazhi u kopjua')}catch(_){prompt('Kopjo mesazhin:',msg(b))}}});
-document.addEventListener('input',e=>{const n=e.target.dataset&&e.target.dataset.n;if(n){S[n]=S[n]||{};S[n].n=e.target.value;S[n].t=new Date().toLocaleString('sq');save()}if(e.target.id==='q')render()});
+ const txt=id=>{const b=L.find(x=>x.id===id);return (S[id]&&S[id].m)||msg(b)};
+ const c=e.target.closest('[data-copy]');if(c){const t=txt(c.dataset.copy);try{await navigator.clipboard.writeText(t);toast('Mesazhi u kopjua')}catch(_){prompt('Kopjo mesazhin:',t)}return}
+ const sd=e.target.closest('[data-send]');if(sd){const id=sd.dataset.id,b=L.find(x=>x.id===id),t=txt(id),tel=intl(b.tel);
+  if(sd.dataset.send==='wa')window.open('https://wa.me/'+tel.replace('+','')+'?text='+encodeURIComponent(t),'_blank');
+  if(sd.dataset.send==='sms')location.href='sms:'+tel+'?&body='+encodeURIComponent(t);
+  if(sd.dataset.send==='vb'){try{await navigator.clipboard.writeText(t)}catch(_){}location.href='viber://forward?text='+encodeURIComponent(t)}
+  S[id]=S[id]||{};if(!S[id].s){S[id].s='nr'};S[id].t=new Date().toLocaleString('sq');save();setTimeout(render,400)}});
+document.addEventListener('input',e=>{const mm=e.target.dataset&&e.target.dataset.m;if(mm){S[mm]=S[mm]||{};S[mm].m=e.target.value;save();return}const n=e.target.dataset&&e.target.dataset.n;if(n){S[n]=S[n]||{};S[n].n=e.target.value;S[n].t=new Date().toLocaleString('sq');save()}if(e.target.id==='q')render()});
 const report=()=>{const lab=Object.fromEntries(ST);return 'Raporti i kontakteve – '+new Date().toLocaleDateString('sq')+'\n\n'+L.filter(b=>S[b.id]&&(S[b.id].s||S[b.id].n)).map(b=>`• ${b.name} (${b.tel||'-'}): ${lab[S[b.id].s]||'-'}${S[b.id].n?' – '+S[b.id].n:''}`).join('\n')};
 document.getElementById('waAll').onclick=()=>window.open('https://wa.me/'+OWNER+'?text='+encodeURIComponent(report()),'_blank');
 document.getElementById('cpAll').onclick=async()=>{try{await navigator.clipboard.writeText(report());toast('Raporti u kopjua')}catch(_){prompt('Raporti:',report())}};
